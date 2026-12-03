@@ -264,6 +264,11 @@ export function createMapa(container, opciones = {}) {
       if (destruido) return;
       destruido = true;
       ro?.disconnect();
+      map.stop();
+      // Leaflet deja programado _onZoomTransitionEnd (setTimeout de 250 ms) si se sale de la página en plena animación
+      // de zoom; con _animatingZoom = false ese callback termina sin tocar el DOM ya eliminado.
+      map._animatingZoom = false;
+      clearTimeout(map._sizeTimer);
       map.remove();
       container.classList.remove('mapa', 'mapa--compacto');
     },

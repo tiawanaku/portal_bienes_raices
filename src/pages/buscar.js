@@ -99,6 +99,7 @@ export function render(container, { query }) {
   let interaccionUsuario = false;
   let timerMover = null;
   let timerTexto = null;
+  let encuadrePendiente = null;
   const mq = window.matchMedia(MOVIL);
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -313,19 +314,15 @@ export function render(container, { query }) {
 
   // ---------- Búsqueda ----------
   function sincronizarURL() {
-    const qs = aParams(estado).toString();
+    const qs = aParams(estado).toString().replace(/\+/g, '%20'); // A-5: espacios como %20
     const destino = `#/buscar${qs ? `?${qs}` : ''}`;
     if (location.hash !== destino) history.replaceState(history.state, '', destino);
   }
 
   function sincronizarControles() {
-    form.elements.q.value = estado.q;
-    form.elements.operacion.value = estado.operacion;
-    form.elements.tipo.value = estado.tipo;
-    form.elements.ciudad.value = estado.ciudad;
-    form.elements.moneda.value = estado.moneda;
-    form.elements.precioMin.value = estado.precioMin;
-    form.elements.precioMax.value = estado.precioMax;
+    // No se reescribe el campo que el usuario está editando (evita comerle espacios o el cursor).
+    const poner = (nombre, valor) => { const el = form.elements[nombre]; if (el !== document.activeElement) el.value = valor; };
+    for (const k of ['q', 'operacion', 'tipo', 'ciudad', 'moneda', 'precioMin', 'precioMax']) poner(k, estado[k]);
     form.querySelectorAll('[data-dorm]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dorm === estado.dorm)));
     root.querySelectorAll('.buscar-leyenda-item').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tipo === estado.tipo)));
     $('#bf-orden').value = estado.orden;
@@ -334,6 +331,17 @@ export function render(container, { query }) {
     badge.hidden = !n;
     badge.textContent = n ? `(${n})` : '';
     zonaAviso.hidden = !bounds;
+  }
+
+  /** Mueve el mapa: 'ciudad' centra en la ciudad (zoom 13), 'ajustar' hace fitBounds a los resultados.
+   *  Si el mapa está oculto (móvil, vista Lista) se deja pendiente hasta que se muestre. */
+  function encuadrar(encuadre, opts = {}) {
+    if (!encuadre) return;
+    if (!mapaEl.clientWidth) { encuadrePendiente = encuadre; return; }
+    encuadrePendiente = null;
+    const c = encuadre === 'ciudad' && CIUDADES.find((x) => x.nombre === estado.ciudad);
+    if (c) mapa.map.setView([c.lat, c.lng], 13, opts);
+    else mapa.ajustar(opts);
   }
 
   /** Ejecuta la búsqueda. `encuadre`: 'ciudad' centra en la ciudad, 'ajustar' hace fitBounds, null no mueve el mapa. */
@@ -350,13 +358,7 @@ export function render(container, { query }) {
     sincronizarControles();
     sincronizarURL();
 
-    if (encuadre === 'ciudad') {
-      const c = CIUDADES.find((x) => x.nombre === estado.ciudad);
-      if (c) mapa.map.setView([c.lat, c.lng], 13);
-      else mapa.ajustar();
-    } else if (encuadre === 'ajustar') {
-      mapa.ajustar();
-    }
+    encuadrar(encuadre);
   }
 
   /** Cambia filtros. Si cambia la ciudad o se limpian, se descarta la zona visible y se reencuadra. */
@@ -382,22 +384,25 @@ export function render(container, { query }) {
 
   // ---------- Eventos de filtros ----------
   form.addEventListener('submit', (e) => e.preventDefault());
+  // Los campos de texto y precio se leen siempre juntos, así un cambio en un select no pisa lo que se está escribiendo.
+  const camposTexto = () => ({
+    q: form.elements.q.value.trim(),
+    precioMin: limpiarNum(form.elements.precioMin.value),
+    precioMax: limpiarNum(form.elements.precioMax.value),
+  });
   form.addEventListener('change', (e) => {
     const t = e.target;
-    if (['operacion', 'tipo', 'ciudad', 'moneda'].includes(t.name)) actualizar({ [t.name]: t.value });
-    if (t.name === 'precioMin' || t.name === 'precioMax') {
-      clearTimeout(timerTexto);
-      actualizar({ precioMin: limpiarNum(form.elements.precioMin.value), precioMax: limpiarNum(form.elements.precioMax.value) });
-    }
+    if (!['operacion', 'tipo', 'ciudad', 'moneda', 'q', 'precioMin', 'precioMax'].includes(t.name)) return;
+    clearTimeout(timerTexto);
+    const cambios = camposTexto();
+    if (['operacion', 'tipo', 'ciudad', 'moneda'].includes(t.name)) cambios[t.name] = t.value;
+    actualizar(cambios);
   });
   form.addEventListener('input', (e) => {
     const t = e.target;
     if (t.name !== 'q' && t.name !== 'precioMin' && t.name !== 'precioMax') return;
     clearTimeout(timerTexto);
-    timerTexto = setTimeout(() => {
-      if (t.name === 'q') actualizar({ q: t.value.trim() });
-      else actualizar({ precioMin: limpiarNum(form.elements.precioMin.value), precioMax: limpiarNum(form.elements.precioMax.value) });
-    }, DEBOUNCE_MS);
+    timerTexto = setTimeout(() => actualizar(camposTexto()), DEBOUNCE_MS);
   });
   form.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-dorm]');
@@ -443,8 +448,10 @@ export function render(container, { query }) {
   function cambiarVista(vista) {
     root.dataset.vista = vista;
     root.querySelectorAll('.buscar-conmutador [data-vista]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.vista === vista)));
-    if (vista === 'mapa') requestAnimationFrame(() => mapa.map.invalidateSize());
-    else cerrarSheet();
+    if (vista === 'mapa') {
+      mapa.map.invalidateSize({ pan: false });
+      encuadrar(encuadrePendiente, { animate: false });
+    } else cerrarSheet();
   }
 
   // ---------- Buscar en la zona visible (HU-09) ----------

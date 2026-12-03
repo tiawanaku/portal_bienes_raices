@@ -216,67 +216,67 @@ Leyenda: SP entre paréntesis = parte de la historia que hace ese dev. Las tarea
 ### 6.2 Dev 2 — Mapa y búsqueda (33 SP Must + 3 SP stretch)
 
 #### Día 1–2 · `src/components/mapa.js` (parte de HU-06)
-- [ ] Stub con la firma de A-3 en `main` el día 1 (aunque solo pinte el mapa base) para que Dev 3 pueda integrarlo.
-- [ ] Mapa Leaflet + OSM (atribución visible), pines `L.divIcon` con `formatPrecioCorto`, `setPropiedades`, `resaltar`, `ajustar` (`fitBounds`) y `dispose()` → `map.remove()`.
+- [x] Stub con la firma de A-3 en `main` el día 1 (aunque solo pinte el mapa base) para que Dev 3 pueda integrarlo.
+- [x] Mapa Leaflet + OSM (atribución visible), pines `L.divIcon` con `formatPrecioCorto`, `setPropiedades`, `resaltar`, `ajustar` (`fitBounds`) y `dispose()` → `map.remove()`.
 
 #### HU-06 · Mapa con pines de precio y lista sincronizada (8 SP) — Must
-- [ ] Layout: lista 40 % / mapa 60 % en escritorio; en ≤ 768 px un conmutador "Lista / Mapa" fijo abajo.
-- [ ] Centro: `CIUDADES` (zoom 13) si viene `ciudad`; si no, `fitBounds` a los resultados.
-- [ ] Hover en la tarjeta ↔ pin `.active` con z-index arriba (en ambos sentidos).
-- [ ] Contador "N inmuebles encontrados".
-- [ ] Fluidez con > 50 pines: reducir el ícono según el zoom o un cluster simple por cuadrícula (sin dependencias nuevas).
-- [ ] Función de limpieza de `buscar.js` que llama a `mapa.dispose()`.
+- [x] Layout: lista 40 % / mapa 60 % en escritorio; en ≤ 768 px un conmutador "Lista / Mapa" fijo abajo.
+- [x] Centro: `CIUDADES` (zoom 13) si viene `ciudad`; si no, `fitBounds` a los resultados.
+- [x] Hover en la tarjeta ↔ pin `.active` con z-index arriba (en ambos sentidos).
+- [x] Contador "N inmuebles encontrados".
+- [x] Fluidez con > 50 pines: reducir el ícono según el zoom o un cluster simple por cuadrícula (sin dependencias nuevas).
+- [x] Función de limpieza de `buscar.js` que llama a `mapa.dispose()`.
 
 #### HU-11 · Pines por tipo y leyenda (2 SP) — Must
-- [ ] Ícono o color por `tipo` + borde por operación (remate rojo, proyecto con el color de la constructora).
-- [ ] Leyenda fija; clic en un tipo → actualiza el filtro `tipo` (HU-08).
+- [x] Ícono o color por `tipo` + borde por operación (remate rojo, proyecto con el color de la constructora).
+- [x] Leyenda fija; clic en un tipo → actualiza el filtro `tipo` (HU-08).
 
 #### HU-07 · Seleccionar con clic en el mapa (3 SP) — Must
-- [ ] Popup con `thumbnail`, tipo, operación, `formatPrecio` + `formatPrecioAlterno`, zona, `specs()` y "Ver ficha" → `#/propiedad/:id`. Todo el texto con `esc()`.
-- [ ] La tarjeta correspondiente hace `scrollIntoView` y queda resaltada.
-- [ ] Móvil: *bottom sheet* en vez de popup. *(Recorte R4 si hace falta.)*
-- [ ] Pines accesibles: `keyboard: true`, `title`/`alt`, Enter abre el resumen.
+- [x] Popup con `thumbnail`, tipo, operación, `formatPrecio` + `formatPrecioAlterno`, zona, `specs()` y "Ver ficha" → `#/propiedad/:id`. Todo el texto con `esc()`.
+- [x] La tarjeta correspondiente hace `scrollIntoView` y queda resaltada.
+- [x] Móvil: *bottom sheet* en vez de popup. *(Recorte R4 si hace falta.)*
+- [x] Pines accesibles: `keyboard: true`, `title`/`alt`, Enter abre el resumen.
 
 #### HU-08 · Filtros sincronizados con la URL (5 SP) — Must
-- [ ] Filtros: operación, tipo, ciudad, precio mín./máx., moneda ($us/Bs), dormitorios 1+…4+, zona (`q`).
-- [ ] Bs → USD con `TIPO_CAMBIO` antes de llamar a `buscar()`.
-- [ ] URL ↔ estado con `history.replaceState` (sin disparar `hashchange` ni recrear el mapa); la misma URL en otra pestaña da el mismo resultado.
-- [ ] Se aplican los parámetros que vienen del home, el header y el footer (incluido `Santa Cruz de la Sierra`).
-- [ ] "Limpiar filtros" y estado vacío "No encontramos inmuebles con esos filtros" + sugerencia.
+- [x] Filtros: operación, tipo, ciudad, precio mín./máx., moneda ($us/Bs), dormitorios 1+…4+, zona (`q`).
+- [x] Bs → USD con `TIPO_CAMBIO` antes de llamar a `buscar()`.
+- [x] URL ↔ estado con `history.replaceState` (sin disparar `hashchange` ni recrear el mapa); la misma URL en otra pestaña da el mismo resultado.
+- [x] Se aplican los parámetros que vienen del home, el header y el footer (incluido `Santa Cruz de la Sierra`).
+- [x] "Limpiar filtros" y estado vacío "No encontramos inmuebles con esos filtros" + sugerencia.
 
 #### HU-14 · Ficha de propiedad completa (5 SP) — Must
-- [ ] Galería con `thumbnail(p, 960, 640)`, `badges()`, título, precio + equivalente, periodo para alquiler/anticrético y $us/m² para venta.
-- [ ] Ubicación (zona, ciudad, departamento, dirección), `specs()` completos (incluye parqueos y antigüedad), amenities y descripción.
-- [ ] Bloque "Documentación": usa `p.documentacion` (A-5) si existe; si no, "A confirmar con el propietario" (nunca "verificado"). En anticrético, la nota sobre Derechos Reales.
-- [ ] Mini mapa con `createMapa` y un pin; en móvil sin arrastre hasta tocarlo.
-- [ ] Tarjeta del publicador con su tipo, botón WhatsApp (`waLink`), "Agendar visita" (HU-41) y favorito (`toggleFavorito`, `aria-pressed`).
-- [ ] Si es proyecto: bloque con constructora, etapa, entrega, avance y tipologías + enlace a `#/constructora/<cid>?proyecto=<id>`.
-- [ ] Enlaces "Simular crédito" (venta) y "Calcular anticrético" (anticrético) con los parámetros de A-5.
-- [ ] Id inexistente: "Este inmueble ya no está disponible" + enlace a `#/buscar`.
+- [x] Galería con `thumbnail(p, 960, 640)`, `badges()`, título, precio + equivalente, periodo para alquiler/anticrético y $us/m² para venta.
+- [x] Ubicación (zona, ciudad, departamento, dirección), `specs()` completos (incluye parqueos y antigüedad), amenities y descripción.
+- [x] Bloque "Documentación": usa `p.documentacion` (A-5) si existe; si no, "A confirmar con el propietario" (nunca "verificado"). En anticrético, la nota sobre Derechos Reales.
+- [x] Mini mapa con `createMapa` y un pin; en móvil sin arrastre hasta tocarlo.
+- [x] Tarjeta del publicador con su tipo, botón WhatsApp (`waLink`), "Agendar visita" (HU-41) y favorito (`toggleFavorito`, `aria-pressed`).
+- [x] Si es proyecto: bloque con constructora, etapa, entrega, avance y tipologías + enlace a `#/constructora/<cid>?proyecto=<id>`.
+- [x] Enlaces "Simular crédito" (venta) y "Calcular anticrético" (anticrético) con los parámetros de A-5.
+- [x] Id inexistente: "Este inmueble ya no está disponible" + enlace a `#/buscar`.
 
 #### HU-15 · Tour 360° — integración en la ficha (2 de 8 SP) — Must
-- [ ] Pestañas "Fotos / Tour 360° / Video" (`role="tab"`); el bloque 360° solo aparece si `media.panoramas360.length > 0`.
-- [ ] Selector de ambientes (botones) → `viewer.setPanorama()`; `onHotspot` → siguiente ambiente.
-- [ ] Crear el visor solo al abrir la pestaña (carga diferida) y llamar a `viewer.dispose()` al cambiar de pestaña y en la limpieza de la página.
+- [x] Pestañas "Fotos / Tour 360° / Video" (`role="tab"`); el bloque 360° solo aparece si `media.panoramas360.length > 0`.
+- [x] Selector de ambientes (botones) → `viewer.setPanorama()`; `onHotspot` → siguiente ambiente.
+- [x] Crear el visor solo al abrir la pestaña (carga diferida) y llamar a `viewer.dispose()` al cambiar de pestaña y en la limpieza de la página.
 
 #### HU-16 · Filmaciones — pestaña Video (2 de 5 SP) — Must
-- [ ] Si `video.url` existe: `<video controls playsinline preload="metadata" poster="thumbnail">`. Si está vacía: `createFilmacion({seed, ambientes})` con botones propios Reproducir/Pausa.
-- [ ] Conmutador "Ver en 360°" (o `tipo: '360'`) → visor con `panorama.videoEl`.
-- [ ] Nunca autoplay con sonido; pausa al cambiar de pestaña o ruta; `dispose()` de la filmación y del visor.
+- [x] Si `video.url` existe: `<video controls playsinline preload="metadata" poster="thumbnail">`. Si está vacía: `createFilmacion({seed, ambientes})` con botones propios Reproducir/Pausa.
+- [x] Conmutador "Ver en 360°" (o `tipo: '360'`) → visor con `panorama.videoEl`.
+- [x] Nunca autoplay con sonido; pausa al cambiar de pestaña o ruta; `dispose()` de la filmación y del visor.
 
 #### HU-41 · Agendar visita (3 SP) — Must
-- [ ] `visitaModal.js` con `openModal`: nombre, celular (`normalizarCelularBO`), fecha (de mañana a +30 días con `min`/`max`), franja mañana/tarde, modalidad Presencial / Virtual.
-- [ ] Errores junto al campo con `aria-invalid` y foco en el primero.
-- [ ] Confirmar → `agendarVisita(...)` → `toast("Visita solicitada para el <fecha>")` → enlace de WhatsApp al publicador.
-- [ ] Publicar en `main` **a más tardar el día 6** (Dev 3 lo puede necesitar).
+- [x] `visitaModal.js` con `openModal`: nombre, celular (`normalizarCelularBO`), fecha (de mañana a +30 días con `min`/`max`), franja mañana/tarde, modalidad Presencial / Virtual.
+- [x] Errores junto al campo con `aria-invalid` y foco en el primero.
+- [x] Confirmar → `agendarVisita(...)` → `toast("Visita solicitada para el <fecha>")` → enlace de WhatsApp al publicador.
+- [x] Publicar en `main` **a más tardar el día 6** (Dev 3 lo puede necesitar).
 
 #### HU-21 · Bloque de remate en la ficha (3 SP) — Must
-- [ ] Bloque destacado antes de la descripción: tipo de remate, entidad, expediente, fecha y hora, `cuentaRegresiva` (intervalo de 60 s que se limpia al salir), precio base y garantía (`garantia % × precioBase`) en $us y Bs.
-- [ ] Checklist de requisitos y aviso "Información referencial…".
-- [ ] El botón "Agendar visita" se reemplaza por "Consultar al juzgado / entidad" (`waLink` si hay teléfono; si no, los datos de contacto).
+- [x] Bloque destacado antes de la descripción: tipo de remate, entidad, expediente, fecha y hora, `cuentaRegresiva` (intervalo de 60 s que se limpia al salir), precio base y garantía (`garantia % × precioBase`) en $us y Bs.
+- [x] Checklist de requisitos y aviso "Información referencial…".
+- [x] El botón "Agendar visita" se reemplaza por "Consultar al juzgado / entidad" (`waLink` si hay teléfono; si no, los datos de contacto).
 
 #### Stretch · HU-09 · Buscar en la zona visible (3 SP)
-- [ ] Casilla "Buscar al mover el mapa" (activa en escritorio); `moveend` con debounce de 300 ms → `buscar({...filtros, bounds})`; botón "Buscar en esta zona" si está desactivada.
+- [x] Casilla "Buscar al mover el mapa" (activa en escritorio); `moveend` con debounce de 300 ms → `buscar({...filtros, bounds})`; botón "Buscar en esta zona" si está desactivada.
 
 **Orden sugerido Dev 2:** `mapa.js` (D1–D2) → HU-06 (D2–D3) → HU-11 (D4) → HU-07 (D4) → HU-08 (D5) → HU-14 (D6) → HU-41 (D6–D7) → HU-15 integración (D7) → HU-21 (D8) → HU-16 pestaña Video (D8–D9) → HU-09 stretch (solo si sobra tiempo antes del *code freeze*).
 *Razón:* el mapa es la puerta de entrada del producto y el requisito n.º 1 del cliente; la ficha integra el visor cuando Dev 1 ya lo tiene estable (D3+).

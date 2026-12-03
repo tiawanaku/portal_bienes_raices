@@ -1,0 +1,147 @@
+/* Perfil de constructora + edificio 3D (HU-31, HU-32, HU-33, HU-34) — prefijo .cst- */
+.cons-perfil { --cst-disp: #2e8b57; --cst-res: #d99a00; --cst-vend: #8a9096; }
+.cst-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cst-404 { text-align: center; max-width: 560px; }
+.cst-migas { font-size: .9rem; color: var(--c-muted); margin-bottom: 1rem; }
+.cst-migas a { color: var(--c-ink); }
+
+.cst-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; padding: 1.5rem; border-top: 6px solid var(--c-emp); margin-bottom: 2rem; }
+.cst-logo { width: 84px; height: 84px; font-size: 1.8rem; border-radius: 18px; }
+.cst-head h1 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); margin-bottom: .2rem; }
+.cst-head-txt p { margin: 0 0 .35rem; }
+.cst-kpis { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(90px, 1fr)); gap: .6rem; }
+.cst-kpis div { background: var(--c-bg); border-radius: var(--radius-sm); padding: .7rem .6rem; text-align: center; }
+.cst-kpis dt { font-size: .75rem; color: var(--c-muted); font-weight: 600; }
+.cst-kpis dd { margin: 0; font: 700 1.7rem var(--font-display); }
+
+.cst-aviso { padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-left: 5px solid var(--c-accent); }
+
+/* Lista de proyectos */
+.cst-proyectos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+.cst-proy { display: grid; grid-template-columns: 140px minmax(0, 1fr); }
+.cst-proy > img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; background: var(--c-line); }
+.cst-proy.is-activo { outline: 3px solid var(--c-emp); outline-offset: -3px; }
+.cst-proy-body { padding: 1rem; display: flex; flex-direction: column; gap: .45rem; }
+.cst-proy-body h3 { font-family: var(--font); font-size: 1rem; margin: 0; }
+.cst-proy-body p { margin: 0; font-size: .88rem; }
+.cst-etapa { position: static; align-self: flex-start; }
+.cst-proy-precio strong { font-size: 1.15rem; }
+.cst-proy-acciones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: auto; padding-top: .3rem; }
+.cst-proy-acciones .btn { min-height: 44px; }
+
+/* Detalle del proyecto */
+.cst-detalle { padding: 1.5rem; margin-bottom: 2.5rem; border-top: 6px solid var(--c-emp); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.cst-det-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.cst-det-kicker { margin: 0 0 .2rem; font-size: .88rem; color: var(--c-muted); font-weight: 600; }
+.cst-det-titulo { margin: 0; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.cst-det-titulo:focus { outline: none; }
+.cst-det-acciones { display: flex; gap: .5rem; flex-wrap: wrap; }
+.cst-det-acciones .btn { min-height: 44px; }
+
+.cst-obra { display: grid; grid-template-columns: auto minmax(160px, 1fr) auto auto; gap: 1rem 1.5rem; align-items: center; background: var(--c-bg); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.cst-obra > div { display: flex; gap: .6rem; align-items: center; }
+.cst-obra-avance { flex-direction: column; align-items: stretch !important; gap: .3rem !important; }
+.cst-obra-ico { font-size: 1.6rem; line-height: 1; }
+.cst-obra span.muted { display: block; font-size: .78rem; }
+.cst-obra strong { display: block; }
+.cst-obra-stock { flex-direction: column; align-items: flex-start !important; gap: 0 !important; }
+
+.cst-filtros { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.cst-filtro-tip { display: flex; gap: .4rem; flex-wrap: wrap; }
+.cst-solo { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .95rem; min-height: 44px; cursor: pointer; }
+.cst-solo input { width: 1.2rem; height: 1.2rem; accent-color: var(--c-secondary); }
+
+.cst-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.25rem; align-items: start; }
+.cst-visor { position: relative; height: clamp(340px, 58vh, 540px); border-radius: var(--radius); overflow: hidden; background: linear-gradient(#dfe9f1, #f4f1ea); border: 1px solid var(--c-line); }
+.cst-visor > canvas { width: 100% !important; height: 100% !important; }
+.cst-leyenda { list-style: none; margin: .7rem 0 0; padding: 0; display: flex; gap: .5rem 1.25rem; flex-wrap: wrap; font-size: .9rem; }
+.cst-leyenda li { display: flex; align-items: center; gap: .45rem; }
+.cst-sw { width: 1.6rem; height: 1.6rem; border-radius: 6px; display: grid; place-items: center; font-size: .85rem; font-weight: 700; color: #fff; }
+.cst-sw.is-disponible, .cst-cel.is-disponible { background: var(--cst-disp); }
+.cst-sw.is-reservada, .cst-cel.is-reservada { background: var(--cst-res); color: #2b2000; }
+.cst-sw.is-vendida, .cst-cel.is-vendida { background: repeating-linear-gradient(45deg, var(--cst-vend) 0 5px, #a7adb2 5px 10px); }
+.cst-sin3d { margin: .75rem 0 0; padding: .75rem 1rem; border-radius: var(--radius-sm); background: #fff8e6; border: 1px solid #f3dfa6; font-size: .92rem; }
+
+/* Panel de unidad */
+.cst-panel { position: sticky; top: calc(var(--header-h) + 1rem); background: var(--c-bg); border-radius: var(--radius); padding: 1.1rem; min-height: 200px; }
+.cst-panel-vacio p { margin: 0 0 .4rem; }
+.cst-unidad h3 { font-size: 1.4rem; margin: .2rem 0 .6rem; }
+.cst-unidad-estado { display: inline-flex; gap: .35rem; align-items: center; margin: 0; padding: .2rem .65rem; border-radius: 999px; font-weight: 700; font-size: .82rem; color: #fff; }
+.cst-unidad-estado.is-disponible { background: var(--cst-disp); }
+.cst-unidad-estado.is-reservada { background: var(--cst-res); color: #2b2000; }
+.cst-unidad-estado.is-vendida { background: #5f666b; }
+.cst-unidad-datos { margin: 0 0 .75rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.cst-unidad-datos div { background: var(--c-surface); border-radius: var(--radius-sm); padding: .45rem .6rem; }
+.cst-unidad-datos dt { font-size: .72rem; color: var(--c-muted); font-weight: 600; }
+.cst-unidad-datos dd { margin: 0; font-weight: 700; }
+.cst-unidad-precio { margin: 0 0 .3rem; display: flex; flex-direction: column; }
+.cst-unidad-precio strong { font-size: 1.5rem; line-height: 1.2; }
+.cst-unidad-precio span { font-size: .85rem; }
+.cst-unidad-desde { font-size: .85rem; margin: 0 0 .75rem; }
+.cst-unidad-nota { font-size: .9rem; margin: 0 0 .5rem; }
+.cst-similares { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.cst-unidad-acciones { display: flex; flex-direction: column; gap: .5rem; }
+.cst-unidad-acciones .btn { min-height: 44px; width: 100%; }
+
+/* Tipologías */
+.cst-tips { margin-top: 1.75rem; }
+.cst-tips-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+.cst-tip { border: 1px solid var(--c-line); border-radius: var(--radius); padding: .9rem 1rem; display: flex; flex-direction: column; gap: .15rem; }
+.cst-tip > strong:first-child { font-size: 1.05rem; }
+.cst-tip-disp { color: var(--cst-disp); font-weight: 600; font-size: .88rem; margin-bottom: .4rem; filter: brightness(.8); }
+.cst-tip .btn { align-self: flex-start; min-height: 44px; }
+
+/* Tabla piso × unidad (alternativa accesible y fallback sin WebGL) */
+.cst-tabla-wrap { margin-top: 1.75rem; }
+.cst-tabla-nota { font-size: .88rem; }
+.cst-tabla-scroll { max-height: 440px; overflow: auto; border: 1px solid var(--c-line); border-radius: var(--radius); }
+.cst-tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.cst-tabla th, .cst-tabla td { padding: .3rem; text-align: center; border-bottom: 1px solid var(--c-line); }
+.cst-tabla thead th { position: sticky; top: 0; background: var(--c-surface); z-index: 1; font-size: .82rem; }
+.cst-tabla tbody th { font-weight: 600; white-space: nowrap; font-size: .85rem; color: var(--c-muted); text-align: left; padding-left: .75rem; }
+.cst-cel { width: 100%; min-width: 56px; min-height: 44px; border: 2px solid transparent; border-radius: 8px; color: #fff; font: 700 .85rem var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .3rem; transition: opacity .15s, transform .1s; }
+.cst-cel:hover { transform: scale(1.04); }
+.cst-cel.is-vendida { color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.4); }
+.cst-cel[aria-pressed="true"] { border-color: var(--c-ink); box-shadow: 0 0 0 2px #fff inset; }
+.cst-cel.is-atenuada { opacity: .2; }
+
+/* Plan de pagos (HU-33) */
+.cst-plan { margin-top: 1.75rem; }
+.cst-plan-pasos { list-style: none; margin: .75rem 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.cst-plan-pasos li { background: var(--c-bg); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: .2rem; }
+.cst-plan-pct { font: 700 1.6rem var(--font-display); color: var(--c-emp); filter: brightness(.85); }
+.cst-plan-pasos strong { font-size: 1.15rem; }
+.cst-plan-nota { font-size: .88rem; color: var(--c-muted); margin: 0; }
+
+/* Modal de cotización (HU-34) */
+.modal:has(.cst-cot) { width: min(500px, 100%); }
+.cst-cot { padding: 1.75rem 1.5rem 1.5rem; }
+.cst-cot h2 { font-size: 1.4rem; padding-right: 2.5rem; }
+.cst-cot-unidad { background: var(--c-bg); border-radius: var(--radius-sm); padding: .75rem 1rem; font-size: .92rem; }
+.cst-cot input { min-height: 48px; font-size: 1rem; }
+.cst-cot [aria-invalid="true"] { border-color: #b3261e; }
+.cst-err { color: #b3261e; font-weight: 600; font-size: .9rem; margin: .35rem 0 0; }
+.cst-cot-acciones { display: flex; gap: .6rem; flex-wrap: wrap; }
+.cst-cot-acciones .btn { min-height: 48px; flex: 1 1 180px; }
+
+@media (max-width: 900px) {
+  .cst-head { grid-template-columns: auto minmax(0, 1fr); }
+  .cst-kpis { grid-column: 1 / -1; }
+  .cst-layout { grid-template-columns: 1fr; }
+  .cst-panel { position: static; }
+  .cst-obra { grid-template-columns: 1fr 1fr; }
+  .cst-obra-avance { grid-column: 1 / -1; order: 3; }
+}
+@media (max-width: 560px) {
+  .cst-head { grid-template-columns: 1fr; padding: 1.1rem; }
+  .cst-logo { width: 64px; height: 64px; font-size: 1.4rem; }
+  .cst-kpis dd { font-size: 1.35rem; }
+  .cst-proyectos { grid-template-columns: 1fr; }
+  .cst-proy { grid-template-columns: 1fr; }
+  .cst-proy > img { min-height: 0; aspect-ratio: 16 / 9; }
+  .cst-detalle { padding: 1rem; }
+  .cst-plan-pasos { grid-template-columns: 1fr; }
+  .cst-cel-tip { display: none; }
+  .cst-cel { min-width: 44px; }
+  .cst-visor { height: 360px; }
+}

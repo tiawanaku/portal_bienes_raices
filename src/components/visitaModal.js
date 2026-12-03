@@ -168,7 +168,7 @@ export function abrirAgendarVisita(p) {
       <div class="visita visita-ok" role="status">
         <div class="visita-ok-icono" aria-hidden="true">✓</div>
         <h2 id="${uid}-titulo" class="visita-titulo" tabindex="-1">¡Visita solicitada!</h2>
-        <p>Pediste una visita <strong>${esc(etiquetaModalidad.toLowerCase())}</strong> para el <strong>${esc(fechaTexto)}</strong>.</p>
+        <p>Pediste una visita <strong>${esc(etiquetaModalidad.toLowerCase())}</strong> para el <strong>${esc(fechaTexto)}</strong></p>
         <p class="muted">${esc(p.publicador?.nombre ?? 'El publicador')} te confirmará al ${esc(telefono)}. Para acelerar, avísale por WhatsApp.</p>
         <div class="visita-acciones">
           <button type="button" class="btn visita-cerrar">Cerrar</button>

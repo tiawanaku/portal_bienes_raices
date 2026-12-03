@@ -1,0 +1,57 @@
+/* Marketplace de constructoras (HU-30) — prefijo .cons-
+   Las tarjetas de proyecto y la barra de avance también se reutilizan en constructora.js. */
+.cons-head { max-width: 860px; margin-bottom: 2rem; }
+.cons-eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 700; color: var(--c-proyecto); margin-bottom: .4rem; }
+.cons-lead { color: var(--c-muted); font-size: 1.05rem; }
+.cons-kpis { list-style: none; margin: 0; padding: 0; display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; font-size: .95rem; color: var(--c-muted); }
+.cons-kpis strong { color: var(--c-ink); font-size: 1.3rem; margin-right: .25rem; }
+
+.cons-bar { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.cons-bar h2 { margin: 0; }
+.cons-filtro { display: flex; gap: .4rem; flex-wrap: wrap; }
+.cons .chip, .cons-perfil .chip { min-height: 44px; }
+
+.cons-dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.cons-card { --c-emp: var(--c-proyecto); text-decoration: none; padding: 1.25rem; display: flex; flex-direction: column; gap: .75rem; border-top: 5px solid var(--c-emp); transition: transform .2s, box-shadow .2s; }
+.cons-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
+.cons-card-top { display: flex; gap: .8rem; align-items: center; }
+.cons-logo { --c-emp: var(--c-proyecto); flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: var(--c-emp); color: #fff; font: 700 1.15rem var(--font-display); letter-spacing: .03em; }
+.cons-card-nombre { font-family: var(--font); font-size: 1.05rem; margin: 0; }
+.cons-card-ciudad { margin: 0; font-size: .88rem; }
+.cons-card-desc { margin: 0; font-size: .93rem; flex: 1; }
+.cons-card-datos { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; background: var(--c-bg); border-radius: var(--radius-sm); padding: .6rem .4rem; }
+.cons-card-datos dt { font-size: .72rem; color: var(--c-muted); font-weight: 600; }
+.cons-card-datos dd { margin: 0; font-weight: 700; font-size: 1.15rem; }
+.cons-card-cta { font-weight: 600; font-size: .9rem; color: var(--c-emp); filter: brightness(.85); }
+
+.cons-proyectos { margin-top: 3rem; }
+.cons-contador { margin: -.25rem 0 1rem; }
+.cons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.cons-vacio { grid-column: 1 / -1; }
+
+.cons-proy { text-decoration: none; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.cons-proy:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
+.cons-proy-media { position: relative; }
+.cons-proy-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--c-line); }
+.cons-etapa { position: absolute; top: .6rem; left: .6rem; padding: .22rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 700; background: var(--c-proyecto); color: #fff; }
+.cons-etapa-preventa { background: #6b3fa0; }
+.cons-etapa-en-construcción { background: #b36b00; }
+.cons-etapa-entrega-inmediata { background: var(--c-secondary); }
+.cons-proy-body { padding: 1rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.cons-proy-empresa { --c-emp: #555; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--c-emp); filter: brightness(.8); }
+.cons-proy-titulo { font-family: var(--font); font-size: 1.02rem; margin: 0; }
+.cons-proy-zona { margin: 0; font-size: .88rem; }
+.cons-proy-precio { margin: 0; }
+.cons-proy-precio strong { font-size: 1.2rem; }
+.cons-proy-entrega { margin: 0; font-size: .88rem; color: var(--c-muted); }
+
+.cons-avance { display: flex; flex-direction: column; gap: .3rem; }
+.cons-avance-top { display: flex; justify-content: space-between; font-size: .82rem; color: var(--c-muted); }
+.cons-avance-top strong { color: var(--c-ink); }
+.cons-avance-barra { height: 8px; background: var(--c-line); border-radius: 999px; overflow: hidden; }
+.cons-avance-barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--c-accent), var(--c-secondary)); border-radius: inherit; }
+
+@media (max-width: 480px) {
+  .cons-dir, .cons-grid { grid-template-columns: 1fr; }
+  .cons-bar { align-items: flex-start; }
+}
