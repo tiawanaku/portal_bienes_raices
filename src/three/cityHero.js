@@ -425,7 +425,7 @@ export function createCityHero(container, { onReady } = {}) {
     { pos: v(focos.alquilar.x - 15, 21, focos.alquilar.z + 25), mira: v(focos.alquilar.x, 5, focos.alquilar.z), lado: -1 },
     { pos: v(focos.remates.x - 20, 18, focos.remates.z + 20), mira: v(focos.remates.x, 5, focos.remates.z), lado: 1 },
     { pos: v(focos.constructoras.x + 22, 24, focos.constructoras.z + 24), mira: v(focos.constructoras.x, 9, focos.constructoras.z), lado: -1 },
-    { pos: v(focos.publicar.x + 16, 15, focos.publicar.z + 20), mira: v(focos.publicar.x, 0.5, focos.publicar.z), lado: 1 },
+    { pos: v(focos.publicar.x + 10, 21, focos.publicar.z + 19), mira: v(focos.publicar.x, 0.5, focos.publicar.z), lado: 1 },
   ];
   const ORDEN_FOCOS = [null, 'comprar', 'alquilar', 'remates', 'constructoras', 'publicar'];
   let paso = 0;
@@ -450,7 +450,7 @@ export function createCityHero(container, { onReady } = {}) {
       } else {
         // el texto va a un costado: desplazar la mira deja el foco del lado libre
         _r.crossVectors(_f, ARRIBA).normalize();
-        miraMeta.addScaledVector(_r, -dist * 0.2 * e.lado);
+        miraMeta.addScaledVector(_r, -dist * 0.26 * e.lado);
       }
     }
     if (!reduced) {
