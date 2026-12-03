@@ -37,8 +37,11 @@ async function navigate() {
   cleanup = null;
   app.innerHTML = '<div class="page-loading">Cargando…</div>';
   document.body.dataset.route = key || 'home';
+  const op = query.get('operacion');
   document.querySelectorAll('.main-nav a').forEach((a) => {
-    a.classList.toggle('active', a.getAttribute('href').split('?')[0] === `#/${key}` && key !== '');
+    const [base, qs = ''] = a.getAttribute('href').split('?');
+    const linkOp = new URLSearchParams(qs).get('operacion');
+    a.classList.toggle('active', key !== '' && base === `#/${key}` && (!linkOp || linkOp === op));
   });
   try {
     if (!loader) throw new Error('404');

@@ -68,7 +68,7 @@ function generarPropiedades(n) {
         lng: zona.lng + (rnd() - 0.5) * 0.02,
       },
       caracteristicas: {
-        dormitorios: tipo === 'terreno' || tipo === 'local' ? 0 : between(1, 5),
+        dormitorios: ['terreno', 'local', 'oficina'].includes(tipo) ? 0 : between(1, 5),
         banos: tipo === 'terreno' ? 0 : between(1, 4),
         m2Construidos,
         m2Terreno,
@@ -92,7 +92,7 @@ function generarPropiedades(n) {
         : { tipo: 'juzgado', nombre: `Juzgado Público Civil ${between(1, 15)}º de ${ciudad.nombre}`, telefono: '' };
       p.remate = {
         fecha: new Date(2026, 11, between(5, 31), 10, 0).toISOString(),
-        precioBase: Math.round(p.precio.monto * 0.7 / 1000) * 1000,
+        precioBase: Math.round(p.precio.monto * (0.55 + rnd() * 0.25) / 1000) * 1000,
         entidad: p.publicador.nombre,
         expediente: `EXP-${between(100, 999)}/2026`,
         garantia: 10,
