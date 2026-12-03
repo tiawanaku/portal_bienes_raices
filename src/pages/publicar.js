@@ -45,7 +45,9 @@ const MARGEN_LS = 60_000;
 const BOLIVIA = { lat: -16.6, lng: -64.7, zoom: 5 };
 const enBolivia = (lat, lng) => lat <= -9.6 && lat >= -22.95 && lng >= -69.7 && lng <= -57.4;
 const nf = new Intl.NumberFormat('es-BO', { maximumFractionDigits: 1 });
-const mb = (chars) => `${nf.format(chars / 1_000_000)} MB`;
+const nf0 = new Intl.NumberFormat('es-BO', { maximumFractionDigits: 0 });
+const nf2 = new Intl.NumberFormat('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const mb = (chars) => (chars < 1_000_000 ? `${nf0.format(Math.max(1, chars / 1000))} KB` : `${nf.format(chars / 1_000_000)} MB`);
 
 function usoLocalStorage() {
   try {
@@ -420,7 +422,7 @@ export function render(container, { query }) {
     const pintarAlterno = () => {
       const m = num(draft.monto);
       $alt.textContent = m > 0
-        ? `${formatPrecio(precioDraft())} ${formatPrecioAlterno(precioDraft())} (tipo de cambio Bs ${nf.format(TIPO_CAMBIO)})`
+        ? `${formatPrecio(precioDraft())} ${formatPrecioAlterno(precioDraft())} (tipo de cambio Bs ${nf2.format(TIPO_CAMBIO)})`
         : `Ingresa el monto en ${simbolo(draft.moneda)}.`;
     };
     $monto.addEventListener('input', () => { draft.monto = $monto.value; pintarAlterno(); });

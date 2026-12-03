@@ -245,7 +245,7 @@ export function createCityHero(container, { onReady } = {}) {
     }
   }
   // Teleférico: torres
-  const linea = [new THREE.Vector3(-62, 0, 26), new THREE.Vector3(-30, 0, 24), new THREE.Vector3(6, 0, 30), new THREE.Vector3(44, 0, 28), new THREE.Vector3(78, 0, 14)];
+  const linea = [new THREE.Vector3(-74, 0, 30), new THREE.Vector3(-42, 0, 45), new THREE.Vector3(-6, 0, 46), new THREE.Vector3(30, 0, 45), new THREE.Vector3(76, 0, 18)];
   const alturas = [24, 15, 12, 15, 26];
   linea.forEach((p, k) => {
     partes.push(caja(0.6, alturas[k], 0.6, p.x, 0, p.z, '#7c8288'));
@@ -423,8 +423,8 @@ export function createCityHero(container, { onReady } = {}) {
     { pos: v(0, 30, 98), mira: v(4, 9, -30), lado: 1 },                                                          // 0 general
     { pos: v(focos.comprar.x + 17, 15, focos.comprar.z + 22), mira: v(focos.comprar.x, 2.5, focos.comprar.z), lado: 1 },
     { pos: v(focos.alquilar.x - 15, 21, focos.alquilar.z + 25), mira: v(focos.alquilar.x, 5, focos.alquilar.z), lado: -1 },
-    { pos: v(focos.remates.x + 18, 19, focos.remates.z + 23), mira: v(focos.remates.x, 5, focos.remates.z), lado: 1 },
-    { pos: v(focos.constructoras.x - 18, 24, focos.constructoras.z + 27), mira: v(focos.constructoras.x, 9, focos.constructoras.z), lado: -1 },
+    { pos: v(focos.remates.x - 20, 18, focos.remates.z + 20), mira: v(focos.remates.x, 5, focos.remates.z), lado: 1 },
+    { pos: v(focos.constructoras.x + 22, 24, focos.constructoras.z + 24), mira: v(focos.constructoras.x, 9, focos.constructoras.z), lado: -1 },
     { pos: v(focos.publicar.x + 16, 15, focos.publicar.z + 20), mira: v(focos.publicar.x, 0.5, focos.publicar.z), lado: 1 },
   ];
   const ORDEN_FOCOS = [null, 'comprar', 'alquilar', 'remates', 'constructoras', 'publicar'];
