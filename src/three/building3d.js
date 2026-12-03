@@ -215,21 +215,40 @@ export function createBuilding3D(container, {
   scene.add(sol, sol.target);
 
   // ---------- Cámara y órbita
-  const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 2000);
-  const centro = new THREE.Vector3(0, alto * 0.45, 0);
-  const dist = Math.max(alto * 1.1, (BX + BZ) * 2.2, 22);
-  camera.position.set(dist * 0.75, alto * 0.55 + dist * 0.25, dist * 0.85);
-  scene.fog = new THREE.Fog(BG, dist * 1.6, dist * 4);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 4000);
+  // Volumen a encuadrar: edificio (+ grúa si está en obra) con su esfera envolvente.
+  const altoTotal = enConstruccion ? alto + FH * 3 + 0.5 : alto + SLAB;
+  const anchoX = enConstruccion ? BX + 2 * (BX / 2 + 4) : BX + 1;
+  const fondoZ = enConstruccion ? BZ + 2 * (BZ / 2 + 2.5) : BZ + 1;
+  const radio = 0.5 * Math.hypot(altoTotal, anchoX, fondoZ);
+  const centro = new THREE.Vector3(0, altoTotal / 2, 0);
+  const DIR_INICIAL = new THREE.Vector3(0.62, 0.32, 0.72).normalize();
+  /** Distancia para que la esfera envolvente quepa en el encuadre (vertical y horizontal) con margen. */
+  function distanciaEncuadre(aspect) {
+    const vfov = (camera.fov * Math.PI) / 180;
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
+    return (radio / Math.sin(Math.min(vfov, hfov) / 2)) * 1.08;
+  }
+  let dist = distanciaEncuadre(1);
+  camera.position.copy(centro).addScaledVector(DIR_INICIAL, dist);
+  scene.fog = new THREE.Fog(BG, dist * 2, dist * 5);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(centro);
   controls.enableDamping = !reduced;
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
-  controls.minDistance = Math.max(10, dist * 0.35);
-  controls.maxDistance = dist * 2;
   controls.minPolarAngle = 0.12 * Math.PI;
   controls.maxPolarAngle = 0.49 * Math.PI;
   controls.rotateSpeed = 0.7;
+  function encuadrar(aspect) {
+    dist = distanciaEncuadre(aspect);
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    camera.position.copy(controls.target).addScaledVector(dir.lengthSq() ? dir : DIR_INICIAL, dist);
+    controls.minDistance = Math.max(8, radio * 0.9);
+    controls.maxDistance = dist * 1.8;
+    scene.fog.near = dist * 2; scene.fog.far = dist * 5;
+  }
+  encuadrar(1);
   controls.update();
 
   // ---------- Bucle (bajo demanda)
@@ -250,6 +269,8 @@ export function createBuilding3D(container, {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    encuadrar(camera.aspect);
+    controls.update();
     pedir();
   }
   const ro = new ResizeObserver(ajustar);
