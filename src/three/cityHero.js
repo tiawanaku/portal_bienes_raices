@@ -81,35 +81,38 @@ function edificio(x, z, rnd, out, { color, pisos, ancho = 3.6, fondo = 3.6 } = {
   if (rnd() < 0.4) out.push(caja(0.9, 0.7, 0.9, x + ancho * 0.2, h + 0.15, z - fondo * 0.2, '#d7d1c4')); // tanque de agua
 }
 
-function cerro(x, z, radio, alto, colorBase, colorNieve, rnd, nieve = 0.62, seg = 9) {
-  const g = new THREE.ConeGeometry(radio, alto, seg, 4);
-  const pos = g.getAttribute('position');
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    if (y < alto / 2 - 0.01) {
-      const k = 1 + (rnd() - 0.5) * 0.35;
-      pos.setX(i, pos.getX(i) * k);
-      pos.setZ(i, pos.getZ(i) * k);
-      if (y > -alto / 2 + 0.01) pos.setY(i, y + (rnd() - 0.5) * alto * 0.08);
-    }
+/** Silueta de la cordillera como una franja facetada (tres filas de vértices). */
+function cordillera(rnd) {
+  const Z0 = -230, Z1 = -255, Z2 = -280;
+  const alto = (x) => {
+    let y = 26 + 9 * Math.sin(x * 0.013 + 1) + 5 * Math.sin(x * 0.041 + 2) + 3 * Math.sin(x * 0.09);
+    for (const [cx, hp, w] of [[-45, 52, 26], [8, 62, 24], [58, 46, 22]]) y += hp * Math.exp(-((x - cx) ** 2) / (2 * w * w)); // Illimani
+    return y;
+  };
+  const xs = [];
+  for (let x = -460; x <= 460; x += 14) xs.push(x + (rnd() - 0.5) * 6);
+  const filas = xs.map((x) => {
+    const h = alto(x) + (rnd() - 0.5) * 4;
+    return [new THREE.Vector3(x, -2, Z0), new THREE.Vector3(x + (rnd() - 0.5) * 6, h * (0.5 + rnd() * 0.12), Z1), new THREE.Vector3(x, h, Z2)];
+  });
+  const pos = [], col = [];
+  const roca = new THREE.Color('#c7cad2'), base = new THREE.Color('#ddd3c3'), nieve = new THREE.Color('#fbfcfd'), c = new THREE.Color();
+  const tri = (a, b, d) => {
+    pos.push(a.x, a.y, a.z, b.x, b.y, b.z, d.x, d.y, d.z);
+    const ym = (a.y + b.y + d.y) / 3;
+    if (ym > 62) c.copy(nieve);
+    else c.copy(base).lerp(roca, Math.min(1, ym / 50)).offsetHSL(0, 0, (rnd() - 0.5) * 0.03);
+    for (let k = 0; k < 3; k++) col.push(c.r, c.g, c.b);
+  };
+  for (let i = 0; i < filas.length - 1; i++) {
+    const A = filas[i], B = filas[i + 1];
+    for (let r = 0; r < 2; r++) { tri(A[r], B[r], B[r + 1]); tri(A[r], B[r + 1], A[r + 1]); }
   }
-  g.translate(x, alto / 2, z);
-  const ng = g.toNonIndexed();
-  g.dispose();
-  ng.deleteAttribute('uv');
-  ng.computeVertexNormals();
-  const p2 = ng.getAttribute('position');
-  const cols = new Float32Array(p2.count * 3);
-  const cb = new THREE.Color(colorBase), cn = new THREE.Color(colorNieve), tmp = new THREE.Color();
-  // color por cara según la altura media del triángulo
-  for (let i = 0; i < p2.count; i += 3) {
-    const ym = (p2.getY(i) + p2.getY(i + 1) + p2.getY(i + 2)) / 3;
-    tmp.copy(ym > alto * nieve ? cn : cb);
-    if (ym <= alto * nieve) tmp.offsetHSL(0, 0, (rnd() - 0.5) * 0.04);
-    for (let k = 0; k < 3; k++) { cols[(i + k) * 3] = tmp.r; cols[(i + k) * 3 + 1] = tmp.g; cols[(i + k) * 3 + 2] = tmp.b; }
-  }
-  ng.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-  return ng;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return g;
 }
 
 function texturaCartel(texto, fondo = ROJO) {
@@ -166,11 +169,11 @@ export function createCityHero(container, { onReady } = {}) {
 
   // ---------- Focos (inmuebles que se resaltan en cada paso)
   const focos = {
-    comprar: { bloque: [-2, 1] },
-    alquilar: { bloque: [2, 0] },
-    remates: { bloque: [-1, -2] },
+    comprar: { bloque: [-3, 2] },
+    alquilar: { bloque: [3, 1] },
+    remates: { bloque: [-3, -1] },
     constructoras: { bloque: [3, -2] },
-    publicar: { bloque: [-4, 0] },
+    publicar: { bloque: [-4, 1] },
   };
   for (const f of Object.values(focos)) { f.x = f.bloque[0] * PITCH; f.z = f.bloque[1] * PITCH; }
   const bloquesFoco = new Set(Object.values(focos).map((f) => f.bloque.join(',')));
@@ -280,24 +283,11 @@ export function createCityHero(container, { onReady } = {}) {
   }
   moverCabinas(0);
 
-  // ---------- Cordillera: Illimani al fondo y cerros laterales (sin niebla, con colores ya "brumosos")
-  const montes = [];
-  const rm = mulberry32(1976);
-  montes.push(cerro(-10, -235, 70, 64, '#a8b0bf', '#fbfcfd', rm, 0.55, 10));   // Illimani: tres cumbres
-  montes.push(cerro(28, -240, 62, 70, '#a8b0bf', '#fbfcfd', rm, 0.52, 10));
-  montes.push(cerro(62, -230, 55, 56, '#adb4c2', '#fbfcfd', rm, 0.6, 9));
-  montes.push(cerro(-90, -210, 70, 34, '#c4b9a8', '#f4f1ea', rm, 0.95, 8));
-  montes.push(cerro(120, -200, 60, 30, '#c8bca9', '#f4f1ea', rm, 0.95, 8));
-  // laderas de la hoyada (cerros cercanos, color ocre)
-  for (let k = 0; k < 7; k++) {
-    const s = k % 2 ? 1 : -1;
-    montes.push(cerro(s * (95 + rm() * 30), -120 + k * 28, 30 + rm() * 18, 18 + rm() * 14, '#d2b48f', '#d2b48f', rm, 2, 7));
-  }
-  const geoMontes = G(mergeGeometries(montes, false));
-  montes.forEach((p) => p.dispose());
-  const matMontes = M(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true, fog: false }));
-  const cordillera = new THREE.Mesh(geoMontes, matMontes);
-  scene.add(cordillera);
+  // ---------- Cordillera: Illimani (tres cumbres nevadas) y serranías, lejos y sin niebla, con colores ya "brumosos"
+  const geoMontes = G(cordillera(mulberry32(1976)));
+  const matMontes = M(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, fog: false }));
+  const montanas = new THREE.Mesh(geoMontes, matMontes);
+  scene.add(montanas);
 
   // ---------- Focos
   const ROJO_C = new THREE.Color(ROJO);
@@ -430,12 +420,12 @@ export function createCityHero(container, { onReady } = {}) {
   const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 900);
   const v = (x, y, z) => new THREE.Vector3(x, y, z);
   const ENCUADRES = [
-    { pos: v(8, 46, 86), mira: v(0, 2, -6) },                                                             // 0 general
-    { pos: v(focos.comprar.x - 14, 11, focos.comprar.z + 18), mira: v(focos.comprar.x, 2.5, focos.comprar.z) },
-    { pos: v(focos.alquilar.x + 16, 17, focos.alquilar.z + 18), mira: v(focos.alquilar.x, 5, focos.alquilar.z) },
-    { pos: v(focos.remates.x - 10, 14, focos.remates.z + 20), mira: v(focos.remates.x, 5, focos.remates.z) },
-    { pos: v(focos.constructoras.x + 20, 22, focos.constructoras.z + 24), mira: v(focos.constructoras.x, 9, focos.constructoras.z) },
-    { pos: v(focos.publicar.x + 14, 13, focos.publicar.z + 16), mira: v(focos.publicar.x, 0.5, focos.publicar.z) },
+    { pos: v(0, 30, 98), mira: v(4, 9, -30), lado: 1 },                                                          // 0 general
+    { pos: v(focos.comprar.x + 17, 15, focos.comprar.z + 22), mira: v(focos.comprar.x, 2.5, focos.comprar.z), lado: 1 },
+    { pos: v(focos.alquilar.x - 15, 21, focos.alquilar.z + 25), mira: v(focos.alquilar.x, 5, focos.alquilar.z), lado: -1 },
+    { pos: v(focos.remates.x + 18, 19, focos.remates.z + 23), mira: v(focos.remates.x, 5, focos.remates.z), lado: 1 },
+    { pos: v(focos.constructoras.x - 18, 24, focos.constructoras.z + 27), mira: v(focos.constructoras.x, 9, focos.constructoras.z), lado: -1 },
+    { pos: v(focos.publicar.x + 16, 15, focos.publicar.z + 20), mira: v(focos.publicar.x, 0.5, focos.publicar.z), lado: 1 },
   ];
   const ORDEN_FOCOS = [null, 'comprar', 'alquilar', 'remates', 'constructoras', 'publicar'];
   let paso = 0;
@@ -444,13 +434,25 @@ export function createCityHero(container, { onReady } = {}) {
   const posMeta = new THREE.Vector3(), miraMeta = new THREE.Vector3();
   const parallax = { x: 0, y: 0, tx: 0, ty: 0 };
 
+  const ARRIBA = new THREE.Vector3(0, 1, 0), _f = new THREE.Vector3(), _r = new THREE.Vector3();
   function metas(t) {
     const e = ENCUADRES[paso];
-    // en pantallas angostas la cámara se aleja para que el foco no quede cortado
-    const aspecto = camera.aspect || 1;
-    const alejar = aspecto < 1 ? Math.min(1.9, 1 / aspecto) * 0.85 + 0.15 : 1;
-    posMeta.copy(e.pos).sub(e.mira).multiplyScalar(alejar).add(e.mira);
+    const movil = (camera.aspect || 1) < 1;
+    // en pantallas angostas la cámara se aleja un poco para que el foco no quede cortado
+    posMeta.copy(e.pos).sub(e.mira).multiplyScalar(movil ? 1.22 : 1).add(e.mira);
     miraMeta.copy(e.mira);
+    _f.subVectors(e.mira, e.pos);
+    const dist = _f.length();
+    if (paso > 0) {
+      if (movil) {
+        // el texto va abajo: bajar el punto de mira sube el foco en el encuadre
+        miraMeta.y -= dist * 0.2;
+      } else {
+        // el texto va a un costado: desplazar la mira deja el foco del lado libre
+        _r.crossVectors(_f, ARRIBA).normalize();
+        miraMeta.addScaledVector(_r, -dist * 0.2 * e.lado);
+      }
+    }
     if (!reduced) {
       posMeta.x += Math.sin(t * 0.18) * 1.6 + parallax.x * 2.5;
       posMeta.y += Math.cos(t * 0.13) * 0.6 + parallax.y * 1.5;
@@ -517,7 +519,7 @@ export function createCityHero(container, { onReady } = {}) {
     const w = container.clientWidth || 1, h = container.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w / h < 1 ? 50 : 38;
+    camera.fov = w / h < 1 ? 52 : 38;
     camera.updateProjectionMatrix();
     pedir();
   }

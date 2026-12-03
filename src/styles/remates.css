@@ -53,13 +53,13 @@
 
 /* Vista mapa */
 .remates-mapa-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1rem; align-items: start; }
-.remates-mapa { height: min(68vh, 620px); min-height: 360px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--c-line); background: #e8e6df; }
+.remates-mapa-wrap .remates-mapa { height: min(68vh, 620px); min-height: 360px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--c-line); background: #e8e6df; }
 .remates-mapa-sel { position: sticky; top: calc(var(--header-h) + 1rem); }
 .remates-mapa-sel > p { background: var(--c-surface); border: 1px dashed var(--c-line); border-radius: var(--radius); padding: 1.25rem; }
-/* Pines rojos de remate (la clase la agrega createMapa vía claseDePin) */
-.remate-pin, .remate-pin > * { --pin-bg: var(--rem-rojo, #b3261e); }
-.remate-pin .pin, .remate-pin .mapa-pin, .remate-pin > span, .remate-pin > div { background: #b3261e !important; color: #fff !important; border-color: #7d1a14 !important; }
-.remate-pin .pin::after, .remate-pin .mapa-pin::after, .remate-pin > span::after, .remate-pin > div::after { border-top-color: #b3261e !important; }
+/* Pines rojos de remate: createMapa agrega la clase de claseDePin() al <span class="mapa-pin"> */
+.mapa-pin.remate-pin { --pin-color: #b3261e; --pin-borde: #b3261e; background: #b3261e; color: #fff; }
+.mapa-pin.remate-pin .mapa-pin-icono { background: rgba(255,255,255,.22); }
+.mapa-pin.remate-pin:hover, .mapa-pin.remate-pin.active { background: #7d1a14; }
 
 /* Guía */
 .remates-guia { margin-top: 3rem; padding: 1.5rem; }
@@ -83,5 +83,5 @@
   .remates-vista { margin-left: 0; }
   .remates-filtros { padding: .85rem; }
   .remates-guia { padding: 1.1rem; }
-  .remates-mapa { height: 60vh; }
+  .remates-mapa-wrap .remates-mapa { height: 60vh; }
 }
