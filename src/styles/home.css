@@ -56,6 +56,16 @@
 .home-buscar { grid-column: 1 / -1; width: 100%; padding: .8rem 1.2rem; }
 .home-ayuda { grid-column: 1 / -1; margin: 0; font-size: .82rem; }
 
+/* ---------- Acceso a #/explorar (HU-55) */
+.home-explorar-txt { margin: .7rem 0 0; font-size: .85rem; color: var(--c-muted); }
+.home-explorar-txt a { color: var(--c-primary); font-weight: 600; }
+.home-cta-3d { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; padding: .75rem 1rem; border-radius: 14px; background: var(--c-ink); color: #fff; text-decoration: none; box-shadow: 0 5px 0 #000; transition: transform .08s, box-shadow .08s; }
+.home-cta-3d:hover { transform: translateY(-1px); }
+.home-cta-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.home-cta-3d > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.home-cta-3d small { color: #c9ced1; font-size: .8rem; }
+.home-cta-3d-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--c-primary); }
+
 /* ---------- Estadísticas */
 .home-sec-head { max-width: 720px; margin-bottom: 1.6rem; }
 .home-sec-row { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }

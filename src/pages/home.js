@@ -140,7 +140,9 @@ export function render(container) {
                   <button class="btn btn-primary home-buscar" type="submit">Buscar</button>
                   <p class="home-ayuda muted" aria-live="polite">${esc(PESTANAS[0].ayuda)}</p>
                 </form>
+                <p class="home-explorar-txt">¿No sabes qué buscar? <a href="#/explorar">Explora en 3D</a></p>
               </div>
+              <a class="home-cta-3d" href="#/explorar"><span class="home-cta-3d-ic" aria-hidden="true">▲</span><span><strong>Elige tu inmueble en 3D</strong><small>Casa, departamento, terreno… con un clic</small></span><span aria-hidden="true">→</span></a>
               <a class="home-scroll" href="#home-paso-1" aria-label="Recorrer la ciudad">Desliza para recorrer la ciudad <span aria-hidden="true">↓</span></a>
             </div>
           </article>
@@ -185,6 +187,7 @@ export function render(container) {
         <div class="home-sec-head"><p class="home-kicker">Todo en un solo lugar</p><h2 id="home-accesos-t">¿Qué estás buscando?</h2></div>
         <div class="home-acceso-grid">
           ${[
+            ['#/explorar', 'Explorar en 3D', 'Elige tu inmueble con un clic', '3D'],
             ['#/buscar?operacion=venta', 'Comprar', `${st.venta} en venta`, 'C'],
             ['#/buscar?operacion=alquiler', 'Alquilar', `${st.alquilerN} alquileres`, 'A'],
             ['#/buscar?operacion=anticretico', 'Anticrético', `${st.anticreticoN} anticréticos`, 'Ac'],

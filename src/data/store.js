@@ -44,10 +44,14 @@ function precioPara(tipo, operacion, m2) {
 function generarPropiedades(n) {
   const out = [];
   for (let i = 1; i <= n; i++) {
-    const ciudad = rnd() < 0.75 ? pick(CIUDADES.slice(0, 4)) : pick(CIUDADES);
-    const zona = pick(ciudad.zonas);
-    const tipo = pick(['casa', 'casa', 'departamento', 'departamento', 'departamento', 'terreno', 'terreno', 'local', 'oficina']);
     let operacion = pick(['venta', 'venta', 'alquiler', 'anticretico', 'remate', 'proyecto']);
+    // Los proyectos son edificios de departamentos en la ciudad de su constructora
+    const constructora = operacion === 'proyecto' ? pick(CONSTRUCTORAS) : null;
+    const ciudad = constructora
+      ? CIUDADES.find((c) => c.nombre.startsWith(constructora.ciudad))
+      : rnd() < 0.75 ? pick(CIUDADES.slice(0, 4)) : pick(CIUDADES);
+    const zona = pick(ciudad.zonas);
+    const tipo = constructora ? 'departamento' : pick(['casa', 'casa', 'departamento', 'departamento', 'departamento', 'terreno', 'terreno', 'local', 'oficina']);
     if (tipo === 'terreno' && operacion === 'anticretico') operacion = 'venta';
     const m2Terreno = tipo === 'terreno' ? between(200, 2500) : tipo === 'casa' ? between(160, 600) : 0;
     const m2Construidos = tipo === 'terreno' ? 0 : between(35, 380);
@@ -100,14 +104,15 @@ function generarPropiedades(n) {
       };
     }
     if (operacion === 'proyecto') {
-      const c = pick(CONSTRUCTORAS);
+      const c = constructora;
+      const etapa = pick(['preventa', 'en construcción', 'entrega inmediata']);
       p.publicador = { tipo: 'constructora', nombre: c.nombre, telefono: '+591 3 3300000' };
       p.proyecto = {
         constructoraId: c.id,
-        etapa: pick(['preventa', 'en construcción', 'entrega inmediata']),
-        entrega: `${pick(['Marzo', 'Julio', 'Diciembre'])} ${pick([2027, 2028])}`,
+        etapa,
+        entrega: etapa === 'entrega inmediata' ? 'Inmediata' : `${pick(['Marzo', 'Julio', 'Diciembre'])} ${pick([2027, 2028])}`,
         pisos: between(4, 18),
-        avanceObra: between(5, 100),
+        avanceObra: etapa === 'preventa' ? between(0, 10) : etapa === 'en construcción' ? between(15, 90) : 100,
         tipologias: [
           { nombre: '1 dormitorio', m2: between(45, 60), desde: between(55, 75) * 1000 },
           { nombre: '2 dormitorios', m2: between(70, 95), desde: between(80, 120) * 1000 },
