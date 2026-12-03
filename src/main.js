@@ -16,6 +16,7 @@ const routes = {
   constructora: () => import('./pages/constructora.js'),
   herramientas: () => import('./pages/herramientas.js'),
   favoritos: () => import('./pages/favoritos.js'),
+  explorar: () => import('./pages/explorar.js'),
 };
 
 const app = document.getElementById('app');
