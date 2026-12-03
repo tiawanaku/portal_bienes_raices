@@ -1,6 +1,6 @@
 # 01 — Product Backlog: Inmobo.bo
 
-> Autor: Product Owner · Fecha: 2026-12-03 · Versión 1.0
+> Autor: Product Owner · Fecha: 2026-12-03 · Versión 1.1 (agrega E9 «Elige tu inmueble en 3D», pedido del cliente)
 > Visión y personas: `docs/scrum/00-vision-producto.md` · Investigación: `docs/01-investigacion.md`
 
 ## 0. Cómo leer este backlog
@@ -10,6 +10,7 @@
 - **Orden:** posición única en el backlog (1 = lo primero que se toma). El orden es lo que manda; MoSCoW es la categoría.
 - **SP:** story points en Fibonacci (1, 2, 3, 5, 8, 13). Referencia: **3 SP** ≈ "conversor Bs/$us + validaciones + tests manuales" (1 día-persona). **13 SP** es el máximo; las historias más grandes se dividen.
 - **Sprint:** `S1` = entra en el Sprint 1 · `S2+` = backlog futuro.
+- **Épicas:** E1 Home · E2 Mapa · E3 Ficha/360°/video · E4 Remates · E5 Particulares · E6 Constructoras · E7 Herramientas · E8 Favoritos/visitas · **E9 Elige tu inmueble en 3D** (IDs HU-50 en adelante).
 - **Personas:** P1 Rodrigo (comprador La Paz), P2 familia Condori Mamani (anticrético), P3 Gonzalo (remates), P4 Daniela (constructora cruceña), P5 Don Teodoro (vende su terreno).
 
 ### Base técnica que se debe respetar (contratos existentes)
@@ -18,7 +19,7 @@
 | Router por hash | `src/main.js` | Rutas: `#/`, `#/buscar`, `#/propiedad/:id`, `#/remates`, `#/marketplace`, `#/publicar`, `#/constructoras`, `#/constructora/:id`, `#/herramientas`, `#/favoritos`. Cada página en `src/pages/<ruta>.js` exporta `render(container, {path, query})` y **devuelve una función de limpieza** si crea escenas Three.js, mapas Leaflet, timers o listeners globales. |
 | Capa de datos | `src/data/store.js` | Usar `buscar()`, `getPropiedad()`, `publicar()`, `getMisPublicaciones()`, `eliminarPublicacion()`, `getConstructoras()`, `getConstructora()`, `getProyectos()`, `getFavoritos()`, `toggleFavorito()`, `agendarVisita()`, `precioUSD()`, `TIPO_CAMBIO`. **No cambiar firmas.** Los filtros que `buscar()` no soporta (p. ej. `publicador.tipo`, `remate.tipoRemate`) se aplican en la página sobre el resultado. |
 | UI compartida | `src/components/ui.js` | Usar `propertyCard`, `badges`, `specs`, `formatPrecio`, `formatPrecioAlterno`, `formatFecha`, `thumbnail`, `openModal`, `toast`, `h`, `esc`. **Todo texto de usuario pasa por `esc()`.** |
-| Three.js | `src/three/` (vacío) | Sugerencia de módulos: `heroCity.js` (HU-01), `viewer360.js` (HU-15/16), `buildingView.js` (HU-32). Cada uno exporta `create(container, opts) → { dispose() }`. |
+| Three.js | `src/three/` | Módulos existentes: `cityHero.js` (HU-01), `viewer360.js` (HU-15/16), `filmacion.js` (HU-16), `building3d.js` (HU-32), `webgl.js` (`supportsWebGL`, `prefersReducedMotion`, HU-04/HU-60). Nuevo: `selectorTipo.js` (E9). Cada módulo devuelve un objeto con `dispose()`. Donde este backlog menciona `heroCity.js` o `buildingView.js`, léase `cityHero.js` y `building3d.js`. |
 
 ---
 
@@ -51,11 +52,11 @@ Una historia puede entrar en un Sprint Planning solo si cumple **todo** lo sigui
 
 ## 3. Objetivo del Sprint 1
 
-> **"MVP navegable completo":** con datos mock y sin backend, un usuario puede recorrer de punta a punta todo lo que pidió el cliente: elegir casa, departamento o terreno con clic en el mapa, ver la ficha con tour 360° y video, explorar remates judiciales y bancarios, publicar en el marketplace de particulares (venta, alquiler o anticrético), ver las constructoras y sus proyectos con el edificio en 3D, usar las herramientas financieras, guardar favoritos y agendar visitas, todo sobre una base Three.js.
+> **"MVP navegable completo":** con datos mock y sin backend, un usuario puede recorrer de punta a punta todo lo que pidió el cliente: elegir casa, departamento o terreno con clic en el mapa, ver la ficha con tour 360° y video, explorar remates judiciales y bancarios, publicar en el marketplace de particulares (venta, alquiler o anticrético), ver las constructoras y sus proyectos con el edificio en 3D, usar las herramientas financieras, guardar favoritos y agendar visitas, todo sobre una base Three.js. Además, el usuario puede **elegir el tipo de inmueble con clic en una experiencia 3D guiada** (`#/explorar`) que termina en el mapa ya filtrado.
 
-- **Compromiso del Sprint 1:** todas las historias **Must** marcadas `S1` (**99 SP**).
-- **Stretch del Sprint 1:** las historias **Should** marcadas `S1` (**12 SP**). Se toman solo si el compromiso va en tiempo; si no, pasan primero en el Sprint 2.
-- **Supuesto de capacidad:** sprint de 2 semanas con 3 parejas de desarrollo trabajando en paralelo por épica (Home+Mapa, Ficha+360+Constructoras 3D, Remates+Marketplace+Herramientas+Favoritos). Si la velocidad real es menor, el PO recorta en este orden: HU-03 → HU-09 → HU-33/34 → HU-27, y luego reduce el alcance visual de HU-01 (sin scrollytelling, solo una escena con órbita).
+- **Compromiso del Sprint 1:** todas las historias **Must** marcadas `S1` (**125 SP**). Incluye **26 SP de la épica E9 «Elige tu inmueble en 3D»**, que el cliente agregó el 2026-12-03 (`S1 (cliente)` en la tabla).
+- **Stretch del Sprint 1:** las historias **Should** marcadas `S1` (**19 SP**). Se toman solo si el compromiso va en tiempo; si no, pasan primero en el Sprint 2.
+- **Supuesto de capacidad:** sprint de 2 semanas con 3 parejas de desarrollo trabajando en paralelo por épica (Home+Mapa, Ficha+360+Constructoras 3D, Remates+Marketplace+Herramientas+Favoritos). Si la velocidad real es menor, el PO recorta en este orden: HU-56 → HU-57 → HU-03 → HU-09 → HU-33/34 → HU-27, y luego reduce el alcance visual de HU-01 (sin scrollytelling, solo una escena con órbita) y de HU-52 (variantes como miniaturas 2D sobre el mismo modelo). **Riesgo de capacidad:** con E9 el compromiso sube a 125 SP; E9 la toma Dev 1 reutilizando los generadores de `cityHero.js`. Si la velocidad del día 5 proyecta menos de 125 SP, el PO renegocia con el cliente antes de recortar historias Must.
 
 ---
 
@@ -86,28 +87,39 @@ Una historia puede entrar en un Sprint Planning solo si cumple **todo** lo sigui
 | 21 | HU-38 | Conversor Bs ⇄ $us | E7 | M | 1 | S1 |
 | 22 | HU-40 | Favoritos | E8 | M | 2 | S1 |
 | 23 | HU-41 | Agendar visita presencial o virtual | E8 | M | 3 | S1 |
-| 24 | HU-03 | Secciones destacadas en el home | E1 | S | 3 | S1 (stretch) |
-| 25 | HU-09 | Buscar en la zona visible del mapa | E2 | S | 3 | S1 (stretch) |
-| 26 | HU-33 | Avance de obra, etapa y plan de pagos del proyecto | E6 | S | 2 | S1 (stretch) |
-| 27 | HU-34 | Solicitar cotización de una unidad | E6 | S | 2 | S1 (stretch) |
-| 28 | HU-27 | Mis publicaciones: ver y eliminar | E5 | S | 2 | S1 (stretch) |
-| 29 | HU-28 | Subir fotos y panorama 360° propios al publicar | E5 | S | 5 | S2 |
-| 30 | HU-17 | Propiedades similares en la ficha | E3 | S | 2 | S2 |
-| 31 | HU-12 | Ordenar resultados | E2 | S | 2 | S2 |
-| 32 | HU-22 | Calendario de remates | E4 | S | 3 | S2 |
-| 33 | HU-42 | Mis visitas agendadas | E8 | S | 2 | S2 |
-| 34 | HU-19 | Pantalla completa y giroscopio en el visor 360° | E3 | C | 3 | S2 |
-| 35 | HU-10 | Mapa 3D de Bolivia con edificios-pin (raycaster) | E2 | C | 13 → dividir | S2+ |
-| 36 | HU-35 | Comparar proyectos de constructoras | E6 | C | 3 | S2+ |
-| 37 | HU-39 | Tasador referencial por zona y m² | E7 | C | 5 | S2+ |
-| 38 | HU-05 | Accesos rápidos por ciudad en el home | E1 | C | 2 | S2+ |
-| 39 | HU-18 | Compartir ficha por WhatsApp y copiar enlace | E3 | C | 1 | S2+ |
-| 40 | HU-13 | Dibujar una zona a mano en el mapa | E2 | W | — | — |
-| 41 | HU-23 | Alertas de nuevos remates | E4 | W | — | — |
-| 42 | HU-29 | Planes de publicación destacada (pago) | E5 | W | — | — |
-| 43 | HU-43 | Alertas de búsqueda guardada | E8 | W | — | — |
+| 24 | HU-50 | Página `#/explorar`: asistente 3D guiado paso a paso | E9 | M | 5 | S1 (cliente) |
+| 25 | HU-51 | Paso 1: elegir el tipo de inmueble con clic en un carrusel 3D | E9 | M | 8 | S1 (cliente) |
+| 26 | HU-52 | Paso 2: elegir estilo o variante según el tipo | E9 | M | 5 | S1 (cliente) |
+| 27 | HU-53 | Paso 3: ciudad y operación con contador en vivo | E9 | M | 3 | S1 (cliente) |
+| 28 | HU-54 | Resultado: "Ver N inmuebles en el mapa" con filtros aplicados | E9 | M | 2 | S1 (cliente) |
+| 29 | HU-60 | Selector accesible y sin WebGL (versión 2D) | E9 | M | 2 | S1 (cliente) |
+| 30 | HU-55 | Accesos a `#/explorar` desde el hero y el menú | E9 | M | 1 | S1 (cliente) |
+| 31 | HU-03 | Secciones destacadas en el home | E1 | S | 3 | S1 (stretch) |
+| 32 | HU-09 | Buscar en la zona visible del mapa | E2 | S | 3 | S1 (stretch) |
+| 33 | HU-33 | Avance de obra, etapa y plan de pagos del proyecto | E6 | S | 2 | S1 (stretch) |
+| 34 | HU-34 | Solicitar cotización de una unidad | E6 | S | 2 | S1 (stretch) |
+| 35 | HU-27 | Mis publicaciones: ver y eliminar | E5 | S | 2 | S1 (stretch) |
+| 36 | HU-56 | Entornos 3D por región (altiplano, llanura, valle) | E9 | S | 5 | S1 (stretch) |
+| 37 | HU-57 | "Sorpréndeme": inmueble destacado al azar | E9 | S | 2 | S1 (stretch) |
+| 38 | HU-28 | Subir fotos y panorama 360° propios al publicar | E5 | S | 5 | S2 |
+| 39 | HU-17 | Propiedades similares en la ficha | E3 | S | 2 | S2 |
+| 40 | HU-12 | Ordenar resultados | E2 | S | 2 | S2 |
+| 41 | HU-22 | Calendario de remates | E4 | S | 3 | S2 |
+| 42 | HU-42 | Mis visitas agendadas | E8 | S | 2 | S2 |
+| 43 | HU-19 | Pantalla completa y giroscopio en el visor 360° | E3 | C | 3 | S2 |
+| 44 | HU-10 | Mapa 3D de Bolivia con edificios-pin (raycaster) | E2 | C | 13 → dividir | S2+ |
+| 45 | HU-35 | Comparar proyectos de constructoras | E6 | C | 3 | S2+ |
+| 46 | HU-39 | Tasador referencial por zona y m² | E7 | C | 5 | S2+ |
+| 47 | HU-05 | Accesos rápidos por ciudad en el home | E1 | C | 2 | S2+ |
+| 48 | HU-18 | Compartir ficha por WhatsApp y copiar enlace | E3 | C | 1 | S2+ |
+| 49 | HU-58 | Intro animada de puertas o ventanas al entrar a `#/explorar` | E9 | C | 2 | S2+ |
+| 50 | HU-13 | Dibujar una zona a mano en el mapa | E2 | W | — | — |
+| 51 | HU-23 | Alertas de nuevos remates | E4 | W | — | — |
+| 52 | HU-29 | Planes de publicación destacada (pago) | E5 | W | — | — |
+| 53 | HU-43 | Alertas de búsqueda guardada | E8 | W | — | — |
+| 54 | HU-59 | Guardar mi configuración, galería y votación (concurso del referente) | E9 | W | — | — |
 
-**Totales:** Sprint 1 compromiso (Must) = **99 SP** · Sprint 1 stretch (Should) = **12 SP** · Sprint 2+ (estimadas) = **41 SP**.
+**Totales:** Sprint 1 compromiso (Must) = **125 SP** (99 SP originales + **26 SP de E9**, alcance agregado por el cliente) · Sprint 1 stretch (Should) = **19 SP** (12 + 7 de E9) · Sprint 2+ (estimadas) = **43 SP**.
 
 ---
 
@@ -115,12 +127,13 @@ Una historia puede entrar en un Sprint Planning solo si cumple **todo** lo sigui
 
 | Requisito del cliente | Historias del Sprint 1 que lo cumplen | Cómo se demuestra en la Review |
 |---|---|---|
-| Seleccionar casa, departamento o terreno con clic en un mapa interactivo | HU-06, HU-07, HU-11, HU-08 (+ HU-25 ubicar por clic al publicar) | En `#/buscar?tipo=terreno` se hace clic en un pin de terreno → tarjeta → ficha |
+| Seleccionar casa, departamento o terreno con clic en un mapa interactivo | HU-06, HU-07, HU-11, HU-08 (+ HU-25 ubicar por clic al publicar; + E9 como entrada guiada al mapa) | En `#/buscar?tipo=terreno` se hace clic en un pin de terreno → tarjeta → ficha |
 | Sección de bienes en remate (judiciales y bancarios) | HU-20, HU-21 | `#/remates` filtrado a "Bancario" → ficha con cuenta regresiva y garantía |
 | Visitas 360° con fotografías y filmaciones | HU-15, HU-16 | Ficha con insignia 360° → arrastrar la sala → cambiar a dormitorio → reproducir el video |
 | Marketplace de particulares: venta, alquiler, anticrético | HU-24, HU-25, HU-26 (+ HU-27 stretch) | Publicar un anticrético → aparece primero en `#/marketplace?operacion=anticretico` y en el mapa |
 | Marketplace de constructoras | HU-30, HU-31, HU-32 (+ HU-33, HU-34 stretch) | `#/constructoras` → Oriente Desarrollos → proyecto → clic en una unidad del edificio 3D |
-| Tecnología Three.js | HU-01, HU-15, HU-16, HU-32 (+ HU-04 fallback) | Hero 3D, visor 360°, edificio 3D |
+| **Elegir el tipo de inmueble con clic en una experiencia 3D guiada** (agregado 2026-12-03, referente Pierret Dream House) | HU-50, HU-51, HU-52, HU-53, HU-54, HU-55, HU-60 (+ HU-56, HU-57 stretch) | Menú "Explorar 3D" → clic en el modelo de Departamento → "Penthouse" → Santa Cruz + Comprar → "Ver N inmuebles en el mapa" → `#/buscar` ya filtrado → clic en un pin → ficha |
+| Tecnología Three.js | HU-01, HU-15, HU-16, HU-32, HU-51 (+ HU-04 y HU-60 fallback) | Hero 3D, visor 360°, edificio 3D, selector 3D de tipo |
 | Metodología Scrum | Este backlog, DoR/DoD, objetivo del sprint | Sprint Review + retrospectiva |
 
 ---
@@ -276,7 +289,7 @@ Ruta: `#/remates` → `src/pages/remates.js` · Datos: propiedades con `operacio
 **Como** Gonzalo (P3) **quiero** ver todos los remates con su fecha, su precio base y la entidad **para** planificar en cuáles participar.
 
 - **Given** `#/remates`, **then** veo un listado de `buscar({operacion:'remate'})` ordenado por `remate.fecha` ascendente; los remates ya vencidos van al final con la etiqueta "Finalizado" y en gris.
-- **Filtros:** Tipo de remate (**Todos / Judicial / Bancario**, filtrado en la página por `remate.tipoRemate`), ciudad y tipo de inmueble. Se reflejan en la URL (`#/remates?tipo=bancario&ciudad=Cochabamba`).
+- **Filtros:** Tipo de remate (**Todos / Judicial / Bancario**, filtrado en la página por `remate.tipoRemate`), ciudad y tipo de inmueble. Se reflejan en la URL (`#/remates?tipo=bancario&ciudad=Cochabamba&inmueble=casa`; `inmueble` también lo usa HU-54).
 - **Cada tarjeta muestra:** foto, tipo de inmueble, zona y ciudad, **precio base** en $us y Bs, **precio referencial** (`precio.monto`) tachado y el **% de descuento** (`1 − precioBase / precio.monto`), entidad (juzgado o banco), **N.º de expediente**, fecha y hora del remate (`formatFecha` con `dateStyle` y `timeStyle`) y una **cuenta regresiva** "Faltan 3 d 04 h 12 min" que se actualiza cada minuto (el intervalo se limpia al salir).
 - Una vista "Mapa" alternativa reutiliza el componente de HU-06 con pines rojos.
 - Un encabezado explica en 2 líneas la diferencia entre remate judicial y bancario.
@@ -446,6 +459,109 @@ Rutas: `#/favoritos` → `src/pages/favoritos.js` · modal de visita reutilizabl
 
 #### HU-43 · Alertas de búsqueda guardada — **Won't (requiere backend, login y notificaciones)**
 
+### E9 — Elige tu inmueble en 3D (alcance agregado por el cliente el 2026-12-03)
+Ruta: `#/explorar` → `src/pages/explorar.js` (hoy es un stub) · Three.js: `src/three/selectorTipo.js` (nuevo; reutiliza los generadores procedurales de casa, edificio y terreno de `cityHero.js`) · Referente: `docs/02-referente-dreamhouse.md` (configurador Pierret Dream House)
+
+**Requisito del cliente:** "que el usuario haga clic en el tipo de propiedad que le interesa", dentro de una experiencia 3D guiada **tipo → estilo o variante → ciudad, entorno y operación → resultados en el mapa**. Del referente se adopta: una sola decisión por pantalla, un modelo 3D grande al centro con un cartel flotante, un carrusel de miniaturas abajo, botones grandes con sombra "3D" y "Volver". **No se adopta:** login, email, galería, votación ni concurso (HU-59, Won't).
+
+**Mapeo de las variantes a los filtros de `buscar()`** (contrato para HU-52/53/54; los parámetros ya existen en el store):
+
+| Tipo | Variante | Parámetros que agrega a `#/buscar` |
+|---|---|---|
+| Casa | Casa de campo | — (solo `tipo=casa`) |
+| Casa | Casa de 2 plantas | `q=2 plantas` |
+| Casa | Condominio | `q=condominio` |
+| Casa | Residencia con piscina | `q=piscina` |
+| Departamento | Monoambiente | `q=monoambiente` |
+| Departamento | 2 dormitorios | `dormitorios=2` |
+| Departamento | Penthouse | `q=penthouse` |
+| Terreno | Urbano | — (solo `tipo=terreno`) |
+| Terreno | En urbanización | `q=urbanización` |
+| Terreno | Agrícola | — (solo `tipo=terreno`) |
+| Local comercial / Oficina | (sin paso 2: se salta al paso 3) | — |
+
+Regla: si una variante con `q` da 0 resultados para la ciudad y la operación elegidas, el contador lo muestra y ofrece "Ver todos los `<tipo>`" (sin `q`). Nunca se navega a un mapa vacío sin avisar.
+
+#### HU-50 · Página `#/explorar`: asistente 3D guiado paso a paso — **Must · 5 SP · S1 (cliente)**
+**Como** visitante que no sabe por dónde empezar **quiero** un recorrido guiado de pocos pasos con una sola decisión por pantalla **para** llegar a inmuebles que me interesan sin enfrentarme a un formulario de filtros.
+
+- **Given** que abro `#/explorar`, **then** veo el paso 1 con un indicador de progreso **"1 Tipo · 2 Estilo · 3 Ciudad y operación · 4 Resultados"**, un canvas 3D grande al centro (≥ 60vh en escritorio, ≥ 50vh en móvil) y los controles abajo.
+- Cada paso tiene un botón principal grande (estilo juego: color plano y sombra inferior) y un botón **"Volver"** (excepto el paso 1). "Volver" conserva las elecciones previas.
+- El estado vive en la URL: `#/explorar?paso=2&tipo=departamento&variante=penthouse&ciudad=…&operacion=…`. Recargar la página o usar el botón Atrás del navegador restaura el paso y las elecciones. Un parámetro inválido vuelve al último paso válido.
+- La escena Three.js se crea **una sola vez** para todo el asistente (no por paso) y se libera en la función de limpieza de `render()` (`dispose()`, sin `requestAnimationFrame` activos al salir).
+- ≥ 30 FPS con throttling de CPU 4×; `setPixelRatio(Math.min(devicePixelRatio, 2))`; el loop se pausa con la pestaña oculta.
+
+#### HU-51 · Paso 1: elegir el tipo de inmueble con clic en un carrusel 3D — **Must · 8 SP · S1 (cliente)**
+**Como** Don Teodoro (P5) o Rodrigo (P1) **quiero** hacer clic sobre el tipo de inmueble que me interesa, viéndolo en 3D, **para** elegir de forma visual e intuitiva.
+
+- **Given** el paso 1, **then** se muestran 5 modelos *low-poly* procedurales: **Casa, Departamento, Terreno, Local comercial y Oficina**, cada uno sobre una isla de césped con un **cartel flotante** con su nombre (`TIPO_LABEL`).
+- El modelo seleccionado está al centro y en grande; los vecinos se ven a los lados, más pequeños y desaturados (carrusel).
+- **Formas de elegir (todas obligatorias):**
+  - **Clic o toque sobre el modelo 3D** (Raycaster): sobre un vecino lo trae al centro; sobre el central lo confirma.
+  - **Miniaturas** abajo (5 botones con un render o un ícono de cada tipo, con `aria-pressed`).
+  - Flechas **"Anterior / Siguiente"** y teclado **← →**; **Enter** confirma.
+  - En móvil, deslizar a izquierda o derecha.
+- *Hover* sobre un modelo: cursor `pointer`, leve elevación o brillo.
+- La transición entre tipos interpola posición y rotación (≤ 500 ms; instantánea con `prefers-reduced-motion`).
+- Botón **"ELEGIR ESTE TIPO"** → paso 2 (o paso 3 directo para Local comercial y Oficina).
+- Debajo del cartel o en el pie se muestra cuántos avisos hay de ese tipo en todo el país (`buscar({tipo}).length`).
+
+#### HU-52 · Paso 2: elegir estilo o variante según el tipo — **Must · 5 SP · S1 (cliente)**
+**Como** comprador **quiero** elegir el estilo de casa, departamento o terreno **para** acotar la búsqueda a lo que realmente imagino.
+
+- **Given** el tipo elegido en el paso 1, **then** el carrusel muestra sus variantes según la tabla de mapeo de arriba: Casa (4), Departamento (3), Terreno (3).
+- Cada variante es una **modificación visible del mismo modelo procedural**: casa de campo con techo a dos aguas y cerco; casa de 2 plantas con un segundo piso; condominio con 3 casas iguales y una muralla con portón; residencia con piscina (un plano celeste); monoambiente como torre baja con una sola ventana resaltada; 2 dormitorios como torre media; penthouse con una terraza y una baranda en el último piso; terreno urbano con cerco de ladrillo; en urbanización con lotes marcados y una calle; agrícola con surcos verdes.
+- Se elige igual que en HU-51 (clic en el modelo, miniaturas, flechas y teclado). Botones **"CONFIRMAR"** y **"Volver"**.
+- Opción **"Cualquier estilo"** que no agrega filtros.
+- La variante elegida se guarda en la URL (`variante=`) y se traduce a los parámetros de búsqueda según la tabla.
+
+#### HU-53 · Paso 3: ciudad y operación con contador en vivo — **Must · 3 SP · S1 (cliente)**
+**Como** la familia Condori (P2) **quiero** elegir mi ciudad y si quiero comprar, alquilar o tomar en anticrético **para** ver cuántas opciones reales hay antes de ir al mapa.
+
+- [ ] Selector de **ciudad** con las 10 capitales de `CIUDADES` (botones o lista; por defecto "Todo Bolivia").
+- [ ] Selector de **operación**: **Comprar** (`venta`), **Alquilar** (`alquiler`), **Anticrético** (`anticretico`), **Remate** (`remate`) y **Proyecto nuevo** (`proyecto`). Con el tipo Terreno, Anticrético se deshabilita con la explicación "Los terrenos no suelen darse en anticrético".
+- [ ] **Contador en vivo:** al cambiar cualquier selección se recalcula `buscar({tipo, ciudad, operacion, q?, dormitorios?}).length` y se muestra en la escena ("**37** departamentos en venta en Santa Cruz"), en un cartel flotante o en un rótulo sobre el canvas, anunciado con `aria-live="polite"`.
+- [ ] El modelo elegido sigue visible al centro (con su variante).
+- [ ] Botón principal: **"VER N INMUEBLES EN EL MAPA"** (HU-54).
+
+#### HU-54 · Resultado: "Ver N inmuebles en el mapa" con filtros aplicados — **Must · 2 SP · S1 (cliente)**
+**Como** usuario **quiero** que al terminar el asistente se abra el mapa ya filtrado **para** seleccionar el inmueble con un clic, sin repetir mis elecciones.
+
+- **Given** tipo, variante, ciudad y operación elegidos, **when** presiono "VER N INMUEBLES EN EL MAPA", **then** navego a `#/buscar?tipo=…&ciudad=…&operacion=…[&q=…][&dormitorios=…]` (solo con los parámetros llenos) y `#/buscar` (HU-06/HU-08) muestra exactamente **N** resultados, centrado en la ciudad.
+- Con operación **Remate** se navega a `#/remates?ciudad=…&inmueble=<tipo>` (HU-20 lee el parámetro `inmueble`), y con **Proyecto nuevo** a `#/buscar?operacion=proyecto&…` (los proyectos están en el mapa como cualquier propiedad).
+- **Given N = 0**, **then** el botón principal se deshabilita y se ofrecen las alternativas "Ver todos los `<tipo>` en `<ciudad>`" (sin variante) y "Ver en todo Bolivia".
+- Prueba de aceptación: el número del contador coincide con el contador "N inmuebles encontrados" de `#/buscar` en 5 combinaciones elegidas por el PO.
+
+#### HU-55 · Accesos a `#/explorar` desde el hero y el menú — **Must · 1 SP · S1 (cliente)**
+**Como** visitante **quiero** encontrar la experiencia 3D desde la portada y el menú **para** usarla sin buscarla.
+- [ ] El menú principal ya tiene "Explorar 3D" (`index.html`); verificar que se marque como activo en `#/explorar`.
+- [ ] El hero de la home (HU-01) tiene un CTA secundario **"Elige tu inmueble en 3D"** → `#/explorar`.
+- [ ] El buscador del home (HU-02) muestra el enlace "¿No sabes qué buscar? Explora en 3D".
+
+#### HU-60 · Selector accesible y sin WebGL (versión 2D) — **Must · 2 SP · S1 (cliente)**
+**Como** usuario de un celular antiguo, de teclado o de lector de pantalla **quiero** completar el mismo recorrido sin 3D **para** no quedarme fuera de la experiencia.
+- **Given** un navegador sin WebGL (`supportsWebGL()` falso o `?nowebgl=1`), **then** cada paso se muestra como una grilla de tarjetas grandes (ícono + nombre + cantidad de avisos) con la misma lógica, la misma URL y el mismo resultado.
+- En la versión 3D, el canvas tiene `role="img"` con un `aria-label` que describe el modelo actual, y todos los controles equivalentes (miniaturas, flechas, selectores) son botones HTML alcanzables con Tab.
+- Con `prefers-reduced-motion`, no hay rotaciones automáticas ni transiciones animadas de cámara.
+
+#### HU-56 · Entornos 3D por región — **Should · 5 SP · S1 (stretch)**
+**Como** usuario **quiero** que la escena cambie según la ciudad que elijo **para** sentir que el portal conoce mi región.
+- [ ] **Altiplano** (La Paz, El Alto, Oruro, Potosí): suelo ocre, cielo frío y la silueta nevada del Illimani o de cerros al fondo.
+- [ ] **Llanura tropical** (Santa Cruz, Trinidad, Cobija): suelo verde intenso, palmeras *low-poly* y cielo cálido.
+- [ ] **Valle** (Cochabamba, Sucre, Tarija): colinas verdes suaves y árboles.
+- [ ] "Todo Bolivia": la isla neutra del paso 1.
+- [ ] El cambio de entorno es un fundido ≤ 600 ms y libera las geometrías y los materiales del entorno anterior. Los generadores se cachean por región (no se recrean al volver a elegir la misma).
+
+#### HU-57 · "Sorpréndeme" — **Should · 2 SP · S1 (stretch)**
+**Como** visitante curioso **quiero** un botón que me muestre un inmueble al azar **para** descubrir oferta sin decidir nada.
+- [ ] Botón "Sorpréndeme 🎲" visible en todos los pasos; elige al azar una propiedad con `destacado === true` que cumpla las elecciones hechas hasta ese momento (si no hay, cualquier destacada) y navega a `#/propiedad/:id`.
+- [ ] Reemplaza el "modo aleatorio" del referente.
+
+#### HU-58 · Intro animada de puertas o ventanas — **Could · 2 SP · S2+**
+- [ ] Al entrar a `#/explorar` por primera vez en la sesión, dos hojas de puerta se abren hacia los lados (≤ 1,2 s) y revelan la escena; con el botón "Saltar" y omitida con `prefers-reduced-motion`.
+
+#### HU-59 · Guardar mi configuración, galería y votación — **Won't (requiere login y backend; el concurso no aplica al negocio)**
+
 ---
 
 ## 7. Dependencias clave del Sprint 1
@@ -461,6 +577,8 @@ HU-14 (ficha) ──► HU-15 (360) ──► HU-16 (video 360 usa el visor)
 HU-25 ──► HU-26 ──► HU-24 (los avisos nuevos se ven en el marketplace)
 HU-30 ──► HU-31 ──► HU-32 ──► HU-33 / HU-34
 HU-01 ──► HU-04 (el fallback se aplica también a HU-15, HU-16 y HU-32)
+HU-01 (generadores de cityHero.js) ──► HU-51 ──► HU-52 ──► HU-53 ──► HU-54 ──► HU-08 (buscar lee tipo/ciudad/operacion/q/dormitorios)
+HU-50 ──► HU-51..HU-54, HU-60 · HU-53 ──► HU-56 · HU-50 ──► HU-55, HU-57
 ```
 
 **Recomendación de arranque (día 1):** crear un componente de mapa reutilizable (`src/components/mapa.js` o similar, acordado con el SM) y el esqueleto de `src/three/viewer360.js`, porque desbloquean 6 historias.

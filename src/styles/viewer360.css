@@ -1,0 +1,21 @@
+/* Visor 360° (Dev 1) — prefijo .v360- */
+.v360 { position: relative; width: 100%; height: 100%; aspect-ratio: 16 / 9; min-height: 240px; overflow: hidden; border-radius: var(--radius, 14px); background: #d9d4ca; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
+.v360:active { cursor: grabbing; }
+.v360:focus-visible { box-shadow: 0 0 0 3px var(--c-accent, #f2b134); }
+.v360.sobre-hotspot { cursor: pointer; }
+.v360-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.v360-hud { position: absolute; left: .75rem; right: .75rem; top: .75rem; display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; pointer-events: none; }
+.v360-titulo { background: rgba(29,35,39,.78); color: #fff; font-weight: 600; font-size: .85rem; padding: .3rem .75rem; border-radius: 999px; backdrop-filter: blur(4px); }
+.v360-titulo::before { content: '360° · '; color: var(--c-accent, #f2b134); }
+.v360-ayuda { background: rgba(255,255,255,.85); color: var(--c-ink, #1d2327); font-size: .78rem; padding: .3rem .7rem; border-radius: 999px; transition: opacity .4s; }
+.v360-ayuda.oculta { opacity: 0; }
+.v360-cargando { position: absolute; left: 50%; bottom: .9rem; transform: translateX(-50%); background: rgba(29,35,39,.8); color: #fff; font-size: .8rem; padding: .3rem .8rem; border-radius: 999px; pointer-events: none; text-align: center; max-width: 90%; }
+.v360-siguiente { position: absolute; right: .75rem; bottom: .75rem; border: 0; border-radius: 999px; padding: .55rem 1rem; background: var(--c-primary, #d6452f); color: #fff; font: 600 .85rem var(--font, system-ui); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.v360-siguiente:hover { filter: brightness(1.06); }
+.v360-fallback { display: grid; place-items: center; cursor: default; background: linear-gradient(160deg, #efe9df 0%, #ddd6ca 100%); }
+.v360-fallback-msg { display: flex; flex-direction: column; gap: .3rem; text-align: center; padding: 1.5rem; color: var(--c-ink, #1d2327); }
+.v360-fallback-msg span { color: var(--c-muted, #6b7378); font-size: .9rem; }
+@media (max-width: 480px) {
+  .v360-ayuda { display: none; }
+  .v360 { aspect-ratio: 4 / 3; }
+}

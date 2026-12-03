@@ -1,0 +1,133 @@
+/* #/buscar — lista + mapa sincronizados (Dev 2). Prefijo: .buscar- */
+.buscar { --buscar-pad: clamp(.75rem, 2vw, 1.5rem); width: min(1680px, 100%); margin-inline: auto; padding: 0 var(--buscar-pad); }
+.buscar-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+
+/* ---------- Barra de filtros ---------- */
+.buscar-barra { padding: .9rem 0 .6rem; }
+.buscar-filtros-toggle { display: none; }
+.buscar-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem .75rem; }
+.buscar-filtros label, .buscar-filtros legend { font-size: .75rem; font-weight: 600; color: var(--c-muted); margin-bottom: .2rem; padding: 0; }
+.buscar-campo { margin: 0; min-width: 0; flex: 0 1 150px; border: 0; padding: 0; }
+.buscar-campo--q { flex: 1 1 220px; }
+.buscar-filtros input, .buscar-filtros select { padding: .5rem .65rem; min-height: 40px; font-size: .9rem; }
+.buscar-precio { flex: 0 1 270px; }
+.buscar-precio-fila { display: grid; grid-template-columns: 70px 1fr 1fr; gap: .35rem; }
+.buscar-dorm { flex: 0 0 auto; }
+.buscar-dorm .chip { min-height: 40px; min-width: 44px; }
+.buscar-acciones-form { display: flex; gap: .5rem; align-items: center; }
+.buscar-ver-resultados { display: none; }
+.buscar-limpiar { min-height: 40px; }
+
+/* ---------- Layout lista | mapa ---------- */
+.buscar-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; align-items: start; }
+.buscar-cabecera { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .25rem 0 .75rem; }
+.buscar-contador { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.buscar-orden { display: flex; align-items: center; gap: .5rem; }
+.buscar-orden label { margin: 0; white-space: nowrap; color: var(--c-muted); font-weight: 600; }
+.buscar-orden select { width: auto; padding: .4rem .6rem; min-height: 40px; font-size: .9rem; }
+.buscar-zona-aviso { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem .8rem; margin-bottom: .75rem; background: #fff7e3; border: 1px solid #f3d99a; border-radius: var(--radius-sm); font-size: .88rem; }
+.buscar-zona-aviso[hidden] { display: none; }
+
+.buscar-resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; padding-bottom: 2rem; }
+.buscar-card { scroll-margin: calc(var(--header-h) + 1rem); border-top: 4px solid var(--tipo-color, var(--c-line)); }
+.buscar-card.is-hover { box-shadow: 0 0 0 2px var(--tipo-color), 0 12px 32px rgba(0,0,0,.1); }
+.buscar-card.is-activa { box-shadow: 0 0 0 3px var(--tipo-color), 0 14px 34px rgba(0,0,0,.14); transform: translateY(-3px); }
+.buscar-vacio { grid-column: 1 / -1; background: var(--c-surface); border-radius: var(--radius); border: 1px dashed var(--c-line); }
+.buscar-vacio-titulo { font-weight: 700; color: var(--c-ink); font-size: 1.05rem; margin-bottom: .3rem; }
+
+.buscar-mapa-col {
+  position: sticky; top: calc(var(--header-h) + .75rem);
+  height: calc(100vh - var(--header-h) - 1.5rem);
+  height: calc(100dvh - var(--header-h) - 1.5rem);
+  min-height: 420px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+  isolation: isolate;
+}
+.buscar-mapa { position: absolute; inset: 0; }
+
+/* Controles superpuestos al mapa */
+.buscar-mapa-ui { position: absolute; top: .75rem; left: 50%; transform: translateX(-50%); z-index: 500; display: flex; gap: .5rem; align-items: center; pointer-events: none; }
+.buscar-mapa-ui > * { pointer-events: auto; }
+.buscar-mover { display: inline-flex; align-items: center; gap: .45rem; margin: 0; padding: .45rem .8rem; background: var(--c-surface); border-radius: 999px; box-shadow: var(--shadow); font-size: .82rem; cursor: pointer; white-space: nowrap; }
+.buscar-mover input { width: 18px; height: 18px; margin: 0; accent-color: var(--c-primary); }
+.buscar-en-zona { box-shadow: var(--shadow); }
+.buscar-en-zona[hidden] { display: none; }
+
+/* Leyenda por tipo (HU-11) */
+.buscar-leyenda { position: absolute; left: .75rem; bottom: 1.6rem; z-index: 500; display: flex; flex-direction: column; gap: .15rem; padding: .55rem; background: rgba(255,255,255,.96); border-radius: var(--radius-sm); box-shadow: var(--shadow); font-size: .8rem; max-width: calc(100% - 1.5rem); }
+.buscar-leyenda-titulo { font-weight: 700; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--c-muted); padding: 0 .3rem .15rem; }
+.buscar-leyenda-item { display: flex; align-items: center; gap: .45rem; padding: .25rem .4rem; border: 1px solid transparent; border-radius: 6px; background: none; font: 500 .82rem var(--font); color: var(--c-ink); cursor: pointer; text-align: left; min-height: 30px; }
+.buscar-leyenda-item:hover { background: #f1efe9; }
+.buscar-leyenda-item[aria-pressed="true"] { border-color: var(--tipo-color); background: color-mix(in srgb, var(--tipo-color) 12%, #fff); font-weight: 700; }
+.buscar-leyenda-icono { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--tipo-color); color: #fff; flex: none; }
+.buscar-leyenda-icono svg { width: 12px; height: 12px; }
+.buscar-leyenda-bordes { display: flex; gap: .7rem; padding: .3rem .4rem 0; margin-top: .15rem; border-top: 1px solid var(--c-line); color: var(--c-muted); font-size: .75rem; }
+.buscar-leyenda-bordes span { display: inline-flex; align-items: center; gap: .3rem; }
+.buscar-borde { width: 14px; height: 14px; border-radius: 50%; background: #fff; display: inline-block; }
+.buscar-borde--remate { box-shadow: inset 0 0 0 3px #c62828; }
+.buscar-borde--proyecto { box-shadow: inset 0 0 0 3px #2463b3; }
+
+/* Resumen del inmueble (popup y hoja inferior) */
+.buscar-resumen { display: flex; flex-direction: column; }
+.buscar-resumen-foto { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: var(--c-line); }
+.buscar-resumen-body { padding: .7rem .85rem .85rem; display: flex; flex-direction: column; gap: .15rem; }
+.buscar-resumen-tags { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; margin-bottom: .2rem; }
+.buscar-resumen-tipo { display: inline-block; padding: .14rem .5rem; border-radius: 999px; background: var(--tipo-color); color: #fff; font-size: .72rem; font-weight: 700; }
+.buscar-resumen-precio { font-size: 1.15rem; font-weight: 800; }
+.buscar-resumen-alt { font-size: .8rem; }
+.buscar-resumen-titulo { font-weight: 600; margin-top: .2rem; }
+.buscar-resumen-specs { display: flex; flex-wrap: wrap; gap: .25rem .7rem; font-size: .8rem; color: var(--c-muted); margin: .25rem 0 .45rem; }
+.buscar-resumen-cta { align-self: flex-start; text-decoration: none; min-height: 40px; }
+
+.buscar-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 800; background: var(--c-surface); border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -8px 28px rgba(0,0,0,.22); transform: translateY(100%); transition: transform .22s ease; max-height: 75%; overflow: auto; }
+.buscar-sheet.abierta { transform: none; }
+.buscar-sheet[hidden] { display: none; }
+.buscar-sheet .buscar-resumen { flex-direction: row; }
+.buscar-sheet .buscar-resumen-foto { width: 38%; aspect-ratio: auto; min-height: 100%; }
+.buscar-sheet-cerrar { position: absolute; top: .45rem; right: .45rem; z-index: 2; width: 44px; height: 44px; padding: 0; }
+
+/* Conmutador Lista / Mapa (solo móvil) */
+.buscar-conmutador { display: none; }
+
+/* ---------- Tablet / móvil ---------- */
+@media (max-width: 1100px) {
+  .buscar-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .buscar-resultados { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .buscar-barra { position: sticky; top: var(--header-h); z-index: 40; background: var(--c-bg); padding: .6rem 0; }
+  .buscar-filtros-toggle { display: inline-flex; min-height: 44px; }
+  .buscar-filtros { display: none; margin-top: .6rem; padding: 1rem; background: var(--c-surface); border-radius: var(--radius); box-shadow: var(--shadow); max-height: calc(100dvh - var(--header-h) - 5rem); overflow: auto; }
+  .buscar-filtros.abierto { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .buscar-campo, .buscar-campo--q, .buscar-precio, .buscar-dorm { flex: none; }
+  .buscar-campo--q, .buscar-precio, .buscar-dorm, .buscar-acciones-form { grid-column: 1 / -1; }
+  .buscar-filtros input, .buscar-filtros select { min-height: 44px; font-size: 1rem; }
+  .buscar-acciones-form { justify-content: space-between; }
+  .buscar-acciones-form .btn { min-height: 44px; flex: 1; }
+  .buscar-ver-resultados { display: inline-flex; }
+
+  .buscar-layout { display: block; }
+  .buscar[data-vista="lista"] .buscar-mapa-col { display: none; }
+  .buscar[data-vista="mapa"] .buscar-lista { display: none; }
+  .buscar-mapa-col { position: relative; top: auto; height: calc(100dvh - var(--header-h) - 9rem); min-height: 360px; border-radius: var(--radius-sm); }
+  .buscar-resultados { grid-template-columns: 1fr; padding-bottom: 5rem; }
+  .buscar-orden select { min-height: 44px; }
+
+  .buscar-mapa-ui { top: .6rem; width: calc(100% - 4.5rem); left: auto; right: .6rem; transform: none; justify-content: flex-end; flex-wrap: wrap; }
+  .buscar-mover { font-size: .78rem; min-height: 44px; }
+  .buscar-leyenda { flex-direction: row; flex-wrap: wrap; bottom: 1.4rem; left: .5rem; right: .5rem; max-width: none; gap: .1rem .2rem; padding: .35rem; }
+  .buscar-leyenda-titulo, .buscar-leyenda-bordes { display: none; }
+  .buscar-leyenda-item { font-size: .74rem; padding: .2rem .35rem; min-height: 36px; }
+
+  .buscar-conmutador {
+    display: flex; position: fixed; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60;
+    background: var(--c-ink); border-radius: 999px; padding: .25rem; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  }
+  .buscar-conmutador button { border: 0; background: none; color: #fff; font: 600 .92rem var(--font); padding: .6rem 1.1rem; border-radius: 999px; min-height: 44px; min-width: 96px; cursor: pointer; }
+  .buscar-conmutador button[aria-pressed="true"] { background: #fff; color: var(--c-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buscar-sheet { transition: none; }
+  .buscar-card.is-activa { transform: none; }
+}
