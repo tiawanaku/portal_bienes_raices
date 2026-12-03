@@ -16,6 +16,7 @@
 .pub-hint { font-size: .92rem; color: var(--c-muted); margin: .35rem 0 0; }
 .pub-error { color: #b3261e; font-weight: 600; font-size: .95rem; margin: .4rem 0 0; display: flex; gap: .35rem; }
 .pub-error::before { content: '⚠'; }
+.pub-error[hidden], .pub-espacio[hidden] { display: none; }
 .pub-wizard [aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 2px rgba(179,38,30,.15); }
 .pub-wizard [role="radiogroup"][aria-invalid="true"] { box-shadow: none; border: 0; }
 .pub-wizard [role="radiogroup"][aria-invalid="true"] .pub-opcion { border-color: #e3a29d; }

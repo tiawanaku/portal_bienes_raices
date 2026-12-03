@@ -286,68 +286,68 @@ Leyenda: SP entre paréntesis = parte de la historia que hace ese dev. Las tarea
 ### 6.3 Dev 3 — Marketplaces (37 SP Must + 6 SP stretch)
 
 #### HU-25 · Asistente para publicar con ubicación por clic (8 SP) — Must
-- [ ] Asistente de 4 pasos con barra de progreso (`aria-valuenow`), "Atrás / Siguiente", letra ≥ 16 px y borrador en memoria entre pasos.
-- [ ] Paso 1: operación (venta / alquiler / anticrético) y tipo; con terreno, anticrético deshabilitado con explicación. `?operacion=` preselecciona.
-- [ ] Paso 2: ciudad (centra el mapa), zona (de `ciudades.js` + "Otra"), dirección; **mapa Leaflet propio** (no depende de `mapa.js`): un clic coloca un marcador arrastrable y guarda `lat/lng`. Sin marcador no se avanza. `map.remove()` en la limpieza.
-- [ ] Paso 3: características (se ocultan las que no aplican), amenities, precio + moneda (por defecto $us en venta/anticrético; Bs/mes en alquiler con `periodo: 'mes'`) y documentación (A-5).
-- [ ] Paso 4: nombre, celular, título y descripción (autogenerados si están vacíos) → vista previa (HU-26) → "Publicar".
-- [ ] `publicar(datos)` con el modelo `Propiedad` completo (incluye `ubicacion.departamento` desde `CIUDADES` y `caracteristicas.amenities: []`) → `toast("¡Tu aviso fue publicado!")` → `#/propiedad/<id>`.
+- [x] Asistente de 4 pasos con barra de progreso (`aria-valuenow`), "Atrás / Siguiente", letra ≥ 16 px y borrador en memoria entre pasos.
+- [x] Paso 1: operación (venta / alquiler / anticrético) y tipo; con terreno, anticrético deshabilitado con explicación. `?operacion=` preselecciona.
+- [x] Paso 2: ciudad (centra el mapa), zona (de `ciudades.js` + "Otra"), dirección; **mapa Leaflet propio** (no depende de `mapa.js`): un clic coloca un marcador arrastrable y guarda `lat/lng`. Sin marcador no se avanza. `map.remove()` en la limpieza.
+- [x] Paso 3: características (se ocultan las que no aplican), amenities, precio + moneda (por defecto $us en venta/anticrético; Bs/mes en alquiler con `periodo: 'mes'`) y documentación (A-5).
+- [x] Paso 4: nombre, celular, título y descripción (autogenerados si están vacíos) → vista previa (HU-26) → "Publicar".
+- [x] `publicar(datos)` con el modelo `Propiedad` completo (incluye `ubicacion.departamento` desde `CIUDADES` y `caracteristicas.amenities: []`) → `toast("¡Tu aviso fue publicado!")` → `#/propiedad/<id>`.
 
 #### HU-26 · Validaciones y vista previa (3 SP) — Must
-- [ ] Obligatorios: operación, tipo, ciudad, marcador, precio > 0, m² según el tipo, nombre, celular (`normalizarCelularBO`).
-- [ ] Mensajes en español claro junto al campo ("Ingresa el precio en $us"), `aria-invalid`, `aria-describedby` y foco en el primer error.
-- [ ] Vista previa con `propertyCard` + resumen con el precio en ambas monedas; todo con `esc()`.
+- [x] Obligatorios: operación, tipo, ciudad, marcador, precio > 0, m² según el tipo, nombre, celular (`normalizarCelularBO`).
+- [x] Mensajes en español claro junto al campo ("Ingresa el precio en $us"), `aria-invalid`, `aria-describedby` y foco en el primer error.
+- [x] Vista previa con `propertyCard` + resumen con el precio en ambas monedas; todo con `esc()`.
 
 #### HU-24 · Marketplace de particulares (3 SP) — Must
-- [ ] Pestañas Venta / Alquiler / Anticrético (`?operacion=`, Venta por defecto).
-- [ ] Solo `publicador.tipo === 'particular'`; `getMisPublicaciones()` primero con la etiqueta "Tu aviso".
-- [ ] Filtros de ciudad y tipo; CTA "Publicar gratis" → `#/publicar?operacion=<pestaña>`.
-- [ ] Texto sobre el anticrético + enlace a `#/herramientas?h=anticretico`.
+- [x] Pestañas Venta / Alquiler / Anticrético (`?operacion=`, Venta por defecto).
+- [x] Solo `publicador.tipo === 'particular'`; `getMisPublicaciones()` primero con la etiqueta "Tu aviso".
+- [x] Filtros de ciudad y tipo; CTA "Publicar gratis" → `#/publicar?operacion=<pestaña>`.
+- [x] Texto sobre el anticrético + enlace a `#/herramientas?h=anticretico`.
 
 #### HU-30 · Directorio de constructoras (3 SP) — Must
-- [ ] Grilla: iniciales sobre `color`, nombre, ciudad, fundada, entregados, descripción y proyectos activos (`getProyectos(id).length`).
-- [ ] Filtro por ciudad; sección "Todos los proyectos" filtrable por etapa; clic → `#/constructora/:id`.
+- [x] Grilla: iniciales sobre `color`, nombre, ciudad, fundada, entregados, descripción y proyectos activos (`getProyectos(id).length`).
+- [x] Filtro por ciudad; sección "Todos los proyectos" filtrable por etapa; clic → `#/constructora/:id`.
 
 #### HU-31 · Perfil de constructora (3 SP) — Must
-- [ ] Cabecera con indicadores (años en el mercado, entregados, activos).
-- [ ] Tarjetas de proyecto: zona, etapa, entrega, pisos, barra de avance y precio "desde" (tipología más barata, $us y Bs).
-- [ ] `?proyecto=<id>` abre el detalle en la misma página; enlace "Ver ficha" → `#/propiedad/:id`.
-- [ ] Id inexistente: "Constructora no encontrada" + enlace a `#/constructoras`.
+- [x] Cabecera con indicadores (años en el mercado, entregados, activos).
+- [x] Tarjetas de proyecto: zona, etapa, entrega, pisos, barra de avance y precio "desde" (tipología más barata, $us y Bs).
+- [x] `?proyecto=<id>` abre el detalle en la misma página; enlace "Ver ficha" → `#/propiedad/:id`.
+- [x] Id inexistente: "Constructora no encontrada" + enlace a `#/constructoras`.
 
 #### HU-32 · Vista 3D del edificio — integración (3 de 8 SP) — Must
-- [ ] Generar de forma **determinista** desde el id del proyecto (PRNG con *seed* = hash del id): estado de cada unidad y su tipología; proporción de vendidas coherente con `avanceObra`.
-- [ ] Llamar a `createBuilding3D` con `vendidas`, `reservadas`, `etiquetas`, `avanceObra` y `enConstruccion` (A-2); `dispose()` al cerrar el detalle y en la limpieza.
-- [ ] Leyenda con color **y** texto o patrón; filtro por tipología (1/2/3 dormitorios) → `setFiltro`.
-- [ ] Panel de la unidad seleccionada: piso, unidad, tipología, m², precio "desde" en $us y Bs, estado y "Cotizar" (HU-34) o "Agendar visita" (`abrirAgendarVisita` de Dev 2) si HU-34 no entra.
-- [ ] Tabla piso × unidad con los estados (alternativa accesible y fallback sin WebGL).
+- [x] Generar de forma **determinista** desde el id del proyecto (PRNG con *seed* = hash del id): estado de cada unidad y su tipología; proporción de vendidas coherente con `avanceObra`.
+- [x] Llamar a `createBuilding3D` con `vendidas`, `reservadas`, `etiquetas`, `avanceObra` y `enConstruccion` (A-2); `dispose()` al cerrar el detalle y en la limpieza.
+- [x] Leyenda con color **y** texto o patrón; filtro por tipología (1/2/3 dormitorios) → `setFiltro`.
+- [x] Panel de la unidad seleccionada: piso, unidad, tipología, m², precio "desde" en $us y Bs, estado y "Cotizar" (HU-34) o "Agendar visita" (`abrirAgendarVisita` de Dev 2) si HU-34 no entra.
+- [x] Tabla piso × unidad con los estados (alternativa accesible y fallback sin WebGL).
 
 #### HU-20 · Listado de remates (5 SP) — Must
-- [ ] `buscar({operacion: 'remate'})` ordenado por fecha; vencidos al final, en gris y con "Finalizado".
-- [ ] Filtros Todos / Judicial / Bancario (`remate.tipoRemate`), ciudad e inmueble, reflejados en la URL (A-5).
-- [ ] Tarjeta: foto, tipo, zona, precio base $us + Bs, referencial tachado, % de descuento, entidad, expediente, fecha y hora, `cuentaRegresiva` actualizada cada 60 s (`clearInterval` en la limpieza).
-- [ ] Encabezado de 2 líneas: diferencia entre remate judicial y bancario.
-- [ ] Vista "Mapa" con `createMapa` (Dev 2) y pines rojos. *(Recorte R3 si hace falta.)*
+- [x] `buscar({operacion: 'remate'})` ordenado por fecha; vencidos al final, en gris y con "Finalizado".
+- [x] Filtros Todos / Judicial / Bancario (`remate.tipoRemate`), ciudad e inmueble, reflejados en la URL (A-5).
+- [x] Tarjeta: foto, tipo, zona, precio base $us + Bs, referencial tachado, % de descuento, entidad, expediente, fecha y hora, `cuentaRegresiva` actualizada cada 60 s (`clearInterval` en la limpieza).
+- [x] Encabezado de 2 líneas: diferencia entre remate judicial y bancario.
+- [x] Vista "Mapa" con `createMapa` (Dev 2) y pines rojos. *(Recorte R3 si hace falta.)*
 
 #### HU-36 · Simulador de crédito (5 SP) — Must
-- [ ] Constante `TASAS_REFERENCIALES` (tramos de vivienda social 5,5 / 6 / 6,5 % y comercial 9 %) editable y rotulada como "referencial".
-- [ ] Entradas (precio, moneda, % inicial ≥ 10, tasa, plazo 5–30, moneda del crédito); sistema francés.
-- [ ] Resultados: monto financiado, cuota en Bs y $us, total pagado, intereses, ingreso mínimo sugerido (cuota ≤ 30 %).
-- [ ] Gráfico capital vs. interés (barras CSS) y tabla del primer año desplegable. *(Recorte R6 si hace falta.)*
-- [ ] Prellenado desde `?h=credito&precio=&moneda=`. **Prueba:** $us 100.000, 20 %, 6 %, 20 años → **$us 573,14** (≈ Bs 3.989).
+- [x] Constante `TASAS_REFERENCIALES` (tramos de vivienda social 5,5 / 6 / 6,5 % y comercial 9 %) editable y rotulada como "referencial".
+- [x] Entradas (precio, moneda, % inicial ≥ 10, tasa, plazo 5–30, moneda del crédito); sistema francés.
+- [x] Resultados: monto financiado, cuota en Bs y $us, total pagado, intereses, ingreso mínimo sugerido (cuota ≤ 30 %).
+- [x] Gráfico capital vs. interés (barras CSS) y tabla del primer año desplegable. *(Recorte R6 si hace falta.)*
+- [x] Prellenado desde `?h=credito&precio=&moneda=`. **Prueba:** $us 100.000, 20 %, 6 %, 20 años → **$us 573,14** (≈ Bs 3.989).
 
 #### HU-37 · Anticrético vs. alquiler (3 SP) — Must
-- [ ] Entradas: monto ($us), plazo (24), alquiler (Bs), rendimiento alternativo (4 %); resultados y veredicto en lenguaje simple.
-- [ ] Recuadro de riesgos (Derechos Reales, folio real, gravámenes, minuta notariada).
-- [ ] Prellenado `?h=anticretico&monto=`. **Prueba:** $us 20.000, 24 meses, Bs 2.000, 4 % → ahorro Bs 48.000; costo ≈ Bs 11.136; beneficio ≈ Bs 36.864.
+- [x] Entradas: monto ($us), plazo (24), alquiler (Bs), rendimiento alternativo (4 %); resultados y veredicto en lenguaje simple.
+- [x] Recuadro de riesgos (Derechos Reales, folio real, gravámenes, minuta notariada).
+- [x] Prellenado `?h=anticretico&monto=`. **Prueba:** $us 20.000, 24 meses, Bs 2.000, 4 % → ahorro Bs 48.000; costo ≈ Bs 11.136; beneficio ≈ Bs 36.864.
 
 #### HU-38 · Conversor Bs ⇄ $us (1 SP) — Must
-- [ ] Campos enlazados en vivo, tipo de cambio editable con "Restablecer oficial" (`TIPO_CAMBIO`), formato `es-BO`.
-- [ ] Pestañas de la página `?h=credito | anticretico | conversor` con `role="tab"`.
+- [x] Campos enlazados en vivo, tipo de cambio editable con "Restablecer oficial" (`TIPO_CAMBIO`), formato `es-BO`.
+- [x] Pestañas de la página `?h=credito | anticretico | conversor` con `role="tab"`.
 
 #### Stretch (en este orden): HU-33 (2 SP) → HU-34 (2 SP) → HU-27 (2 SP)
-- [ ] **HU-33:** barra de avance, etapa con ícono, entrega y plan de pagos 30/40/30 en $us y Bs sobre la tipología elegida.
-- [ ] **HU-34:** modal de cotización (`openModal`) con la unidad prellenada → `agendarVisita({..., modalidad: 'cotizacion'})` → `toast("La constructora te contactará por WhatsApp")` + botón de WhatsApp con la unidad.
-- [ ] **HU-27:** "Mis publicaciones" en `#/marketplace` con eliminar (confirmación con `openModal` → `eliminarPublicacion` → `toast`) y estado vacío.
+- [x] **HU-33:** barra de avance, etapa con ícono, entrega y plan de pagos 30/40/30 en $us y Bs sobre la tipología elegida.
+- [x] **HU-34:** modal de cotización (`openModal`) con la unidad prellenada → `agendarVisita({..., modalidad: 'cotizacion'})` → `toast("La constructora te contactará por WhatsApp")` + botón de WhatsApp con la unidad.
+- [x] **HU-27:** "Mis publicaciones" en `#/marketplace` con eliminar (confirmación con `openModal` → `eliminarPublicacion` → `toast`) y estado vacío.
 
 **Orden sugerido Dev 3:** HU-25 + HU-26 (D1–D3) → HU-24 (D4) → HU-30 + HU-31 (D5) → HU-32 integración (D6–D7, con el motor de Dev 1 ya estable) → HU-20 (D7–D8) → HU-36 + HU-37 + HU-38 (D8–D9, **paquete transferible** a Dev 1, ver la sección 2, punto 4) → stretch.
 *Razón:* publicar es lo más grande, no depende de nadie y es requisito del cliente; constructoras espera al motor 3D; las herramientas no tienen dependencias y se pueden traspasar enteras.

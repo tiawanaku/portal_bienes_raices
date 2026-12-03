@@ -273,7 +273,7 @@ export function createCityHero(container, { onReady } = {}) {
   const dummy = new THREE.Object3D();
   function moverCabinas(t) {
     for (let k = 0; k < NCAB; k++) {
-      const u = (k / NCAB + t * 0.012) % 1;
+      const u = Math.min(0.999, Math.max(0, (k / NCAB + t * 0.012) % 1));
       curva.getPointAt(u, dummy.position);
       dummy.position.y -= 1.0;
       dummy.updateMatrix();

@@ -85,3 +85,4 @@
   .remates-guia { padding: 1.1rem; }
   .remates-mapa-wrap .remates-mapa { height: 60vh; }
 }
+.remates-mapa-wrap[hidden], .remates-lista[hidden] { display: none; }
