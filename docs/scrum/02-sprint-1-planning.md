@@ -151,62 +151,62 @@ Leyenda: SP entre paréntesis = parte de la historia que hace ese dev. Las tarea
 ### 6.1 Dev 1 — Three.js (29 SP Must + 3 SP stretch)
 
 #### Día 1 · Stubs de contrato (parte de HU-04, HU-15, HU-32)
-- [ ] `src/three/webgl.js`: `supportsWebGL()` (prueba `canvas.getContext('webgl2') || 'webgl'` y respeta `?nowebgl=1`) y `prefersReducedMotion()`.
-- [ ] `viewer360.js`, `building3d.js`, `cityHero.js` y `filmacion.js` con la **firma completa** de los contratos + adenda, un placeholder visible y un `dispose()` que no falla. Merge a `main` el día 1.
+- [x] `src/three/webgl.js`: `supportsWebGL()` (prueba `canvas.getContext('webgl2') || 'webgl'` y respeta `?nowebgl=1`) y `prefersReducedMotion()`.
+- [x] `viewer360.js`, `building3d.js`, `cityHero.js` y `filmacion.js` con la **firma completa** de los contratos + adenda, un placeholder visible y un `dispose()` que no falla. Merge a `main` el día 1.
 
 #### HU-15 · Tour virtual 360° — visor (6 de 8 SP) — Must
-- [ ] Escena: `PerspectiveCamera` en el origen, `SphereGeometry(500, 60, 40)` con `geometry.scale(-1, 1, 1)`, `MeshBasicMaterial` con textura equirectangular (`SRGBColorSpace`).
-- [ ] Generador procedural determinista en canvas 2048×1024 a partir de `seed` y `titulo` (paredes, piso de parquet o cerámica, ventana con montañas, puerta). La misma semilla produce la misma imagen; usar un PRNG propio (mulberry32), no `Math.random`.
-- [ ] Carga por `url` con `TextureLoader`; mientras carga, mostrar el procedural de baja resolución (meta: primera imagen < 2 s).
-- [ ] Controles: arrastre con *pointer events* (yaw libre, pitch ±85°), rueda y pellizco → FOV de 30° a 90°, flechas del teclado; `tabindex="0"` y `aria-label="Vista 360° de <titulo>. Usa las flechas para girar"`.
-- [ ] Rotación automática lenta hasta la primera interacción; desactivada con `prefersReducedMotion()`.
-- [ ] Hotspot: un *sprite* de flecha en la puerta; `Raycaster` en clic/tap → `onHotspot()`; también accesible con un botón "Siguiente ambiente" superpuesto.
-- [ ] `setPanorama()`: fundido ≤ 400 ms (opacidad de una segunda esfera o *overlay*) y `texture.dispose()` de la anterior.
-- [ ] Reglas del contrato: `setPixelRatio(Math.min(devicePixelRatio, 2))`, `ResizeObserver`, pausa con `IntersectionObserver` y `visibilitychange`.
-- [ ] `dispose()`: `cancelAnimationFrame`, `geometry/material/texture.dispose()`, `renderer.dispose()`, `renderer.forceContextLoss()`, quitar listeners y observers, vaciar el contenedor.
-- [ ] Fallback sin WebGL (A-1).
+- [x] Escena: `PerspectiveCamera` en el origen, `SphereGeometry(500, 60, 40)` con `geometry.scale(-1, 1, 1)`, `MeshBasicMaterial` con textura equirectangular (`SRGBColorSpace`).
+- [x] Generador procedural determinista en canvas 2048×1024 a partir de `seed` y `titulo` (paredes, piso de parquet o cerámica, ventana con montañas, puerta). La misma semilla produce la misma imagen; usar un PRNG propio (mulberry32), no `Math.random`.
+- [x] Carga por `url` con `TextureLoader`; mientras carga, mostrar el procedural de baja resolución (meta: primera imagen < 2 s).
+- [x] Controles: arrastre con *pointer events* (yaw libre, pitch ±85°), rueda y pellizco → FOV de 30° a 90°, flechas del teclado; `tabindex="0"` y `aria-label="Vista 360° de <titulo>. Usa las flechas para girar"`.
+- [x] Rotación automática lenta hasta la primera interacción; desactivada con `prefersReducedMotion()`.
+- [x] Hotspot: un *sprite* de flecha en la puerta; `Raycaster` en clic/tap → `onHotspot()`; también accesible con un botón "Siguiente ambiente" superpuesto.
+- [x] `setPanorama()`: fundido ≤ 400 ms (opacidad de una segunda esfera o *overlay*) y `texture.dispose()` de la anterior.
+- [x] Reglas del contrato: `setPixelRatio(Math.min(devicePixelRatio, 2))`, `ResizeObserver`, pausa con `IntersectionObserver` y `visibilitychange`.
+- [x] `dispose()`: `cancelAnimationFrame`, `geometry/material/texture.dispose()`, `renderer.dispose()`, `renderer.forceContextLoss()`, quitar listeners y observers, vaciar el contenedor.
+- [x] Fallback sin WebGL (A-1).
 
 #### HU-32 · Vista 3D del edificio — motor (5 de 8 SP) — Must
-- [ ] Lote + losas por piso + 4 volúmenes de unidad por piso; `HemisphereLight` + `DirectionalLight` con sombras suaves (`PCFSoftShadowMap`, mapa ≤ 1024).
-- [ ] Colores por estado: disponible verde, reservada ámbar, vendida gris; **compartir geometría** entre unidades e `InstancedMesh` o materiales por estado (meta: ≥ 30 FPS con 18 pisos / 72 unidades a CPU 4×).
-- [ ] Órbita propia o `OrbitControls` (de `three/examples/jsm`) con límites de distancia y ángulo polar; zoom limitado.
-- [ ] *Hover* resalta la unidad (emisivo); clic con `Raycaster` → `onSelect({piso, unidad, id, vendida, estado, etiqueta})`.
-- [ ] `setFiltro(pred)`: las unidades que no cumplen quedan con `opacity 0.15` y `transparent: true`.
-- [ ] `enConstruccion` + `avanceObra`: pisos por encima del avance en `wireframe` y una grúa simple (cajas). *(Recorte R2 si hace falta.)*
-- [ ] Resize, pausa fuera de pantalla, `dispose()` completo, fallback sin WebGL (A-2).
+- [x] Lote + losas por piso + 4 volúmenes de unidad por piso; `HemisphereLight` + `DirectionalLight` con sombras suaves (`PCFSoftShadowMap`, mapa ≤ 1024).
+- [x] Colores por estado: disponible verde, reservada ámbar, vendida gris; **compartir geometría** entre unidades e `InstancedMesh` o materiales por estado (meta: ≥ 30 FPS con 18 pisos / 72 unidades a CPU 4×).
+- [x] Órbita propia o `OrbitControls` (de `three/examples/jsm`) con límites de distancia y ángulo polar; zoom limitado.
+- [x] *Hover* resalta la unidad (emisivo); clic con `Raycaster` → `onSelect({piso, unidad, id, vendida, estado, etiqueta})`.
+- [x] `setFiltro(pred)`: las unidades que no cumplen quedan con `opacity 0.15` y `transparent: true`.
+- [x] `enConstruccion` + `avanceObra`: pisos por encima del avance en `wireframe` y una grúa simple (cajas). *(Recorte R2 si hace falta.)*
+- [x] Resize, pausa fuera de pantalla, `dispose()` completo, fallback sin WebGL (A-2).
 
 #### HU-16 · Filmaciones — fuente y textura de video (3 de 5 SP) — Must
-- [ ] `filmacion.js`: canvas 1280×720 animado (cámara que avanza por los ambientes con la misma semilla) → `captureStream(30)` → `video.srcObject`, `muted`, `playsInline`; `play()`, `pause()` y `dispose()` (detiene los *tracks* y el rAF).
-- [ ] En `viewer360.js`, si llega `videoEl` o `videoUrl`, usar `THREE.VideoTexture` con los mismos controles; liberar la textura en `setPanorama` y `dispose`.
-- [ ] Entregar a Dev 2 **a más tardar el día 6** (lunes 14); el stub existe desde el día 1.
+- [x] `filmacion.js`: canvas 1280×720 animado (cámara que avanza por los ambientes con la misma semilla) → `captureStream(30)` → `video.srcObject`, `muted`, `playsInline`; `play()`, `pause()` y `dispose()` (detiene los *tracks* y el rAF).
+- [x] En `viewer360.js`, si llega `videoEl` o `videoUrl`, usar `THREE.VideoTexture` con los mismos controles; liberar la textura en `setPanorama` y `dispose`.
+- [x] Entregar a Dev 2 **a más tardar el día 6** (lunes 14); el stub existe desde el día 1.
 
 #### HU-40 · Favoritos (2 SP) — Must
-- [ ] `favoritos.js`: `getFavoritos()` → `getPropiedad()` → grilla `.grid-cards` de `propertyCard`, ignorando los ids que ya no existen.
-- [ ] Al quitar el corazón en esta página, la tarjeta desaparece sin recargar (escuchar el clic en `.fav-btn` desde el contenedor, después del *toggle* de `propertyCard`).
-- [ ] Estado vacío: "Aún no guardaste inmuebles" + enlace "Explorar en el mapa" → `#/buscar`.
-- [ ] El contador del header **no entra** (tocaría `index.html`); se anota para el Sprint 2.
+- [x] `favoritos.js`: `getFavoritos()` → `getPropiedad()` → grilla `.grid-cards` de `propertyCard`, ignorando los ids que ya no existen.
+- [x] Al quitar el corazón en esta página, la tarjeta desaparece sin recargar (escuchar el clic en `.fav-btn` desde el contenedor, después del *toggle* de `propertyCard`).
+- [x] Estado vacío: "Aún no guardaste inmuebles" + enlace "Explorar en el mapa" → `#/buscar`.
+- [x] El contador del header **no entra** (tocaría `index.html`); se anota para el Sprint 2.
 
 #### HU-02 · Buscador del home (3 SP) — Must
-- [ ] Pestañas Comprar / Alquilar / Anticrético / Proyectos / Remates con `role="tablist"`, `role="tab"`, `aria-selected` y navegación con flechas.
-- [ ] Selector de tipo (desde `TIPO_LABEL`, con "Todos"), selector de ciudad (10 capitales de `CIUDADES`, valor = `nombre` exacto) y campo de zona → `q`.
-- [ ] "Buscar" navega a `#/buscar?…` solo con los parámetros llenos (`URLSearchParams`); Remates → `#/remates`, Proyectos → `#/constructoras`.
-- [ ] El buscador se superpone al hero y en 375 px queda debajo del canvas sin tapar el CTA.
+- [x] Pestañas Comprar / Alquilar / Anticrético / Proyectos / Remates con `role="tablist"`, `role="tab"`, `aria-selected` y navegación con flechas.
+- [x] Selector de tipo (desde `TIPO_LABEL`, con "Todos"), selector de ciudad (10 capitales de `CIUDADES`, valor = `nombre` exacto) y campo de zona → `q`.
+- [x] "Buscar" navega a `#/buscar?…` solo con los parámetros llenos (`URLSearchParams`); Remates → `#/remates`, Proyectos → `#/constructoras`.
+- [x] El buscador se superpone al hero y en 375 px queda debajo del canvas sin tapar el CTA.
 
 #### HU-01 · Hero 3D *low-poly* con *scrollytelling* (8 SP) — Must
-- [ ] `cityHero.js`: ciudad procedural (manzanas con casas, edificios, terrenos con cerco), silueta del Illimani, `scene.fog` del color del fondo. Geometrías fusionadas o `InstancedMesh` para pocas *draw calls*.
-- [ ] 4 encuadres de cámara (Comprar, Anticrético, Remates con edificio resaltado en rojo y un cartel, Constructoras con torre en obra y grúa); `setStep(i)` interpola posición y objetivo con `lerp` en el loop.
-- [ ] `home.js`: 4 bloques de texto con CTA (`#/buscar?operacion=venta`, `#/buscar?operacion=anticretico`, `#/remates`, `#/constructoras`); `IntersectionObserver` → `setStep(i)`.
-- [ ] Con `prefersReducedMotion()` el cambio de encuadre es instantáneo (sin `lerp`).
-- [ ] Canvas ≥ 70vh, pixel ratio ≤ 2, resize, pausa fuera de pantalla o con la pestaña oculta, `dispose()` llamado desde la función de limpieza de `home.js`.
+- [x] `cityHero.js`: ciudad procedural (manzanas con casas, edificios, terrenos con cerco), silueta del Illimani, `scene.fog` del color del fondo. Geometrías fusionadas o `InstancedMesh` para pocas *draw calls*.
+- [x] 4 encuadres de cámara (Comprar, Anticrético, Remates con edificio resaltado en rojo y un cartel, Constructoras con torre en obra y grúa); `setStep(i)` interpola posición y objetivo con `lerp` en el loop.
+- [x] `home.js`: 4 bloques de texto con CTA (`#/buscar?operacion=venta`, `#/buscar?operacion=anticretico`, `#/remates`, `#/constructoras`); `IntersectionObserver` → `setStep(i)`.
+- [x] Con `prefersReducedMotion()` el cambio de encuadre es instantáneo (sin `lerp`).
+- [x] Canvas ≥ 70vh, pixel ratio ≤ 2, resize, pausa fuera de pantalla o con la pestaña oculta, `dispose()` llamado desde la función de limpieza de `home.js`.
 - [ ] Medir ≥ 30 FPS a CPU 4×. *(Recorte R1 si hace falta.)*
 
 #### HU-04 · Fallback sin WebGL y movimiento reducido (2 SP) — Must
-- [ ] Home sin WebGL (`?nowebgl=1`): degradado estático con la silueta de la ciudad en CSS/SVG, mismos textos y CTA, sin errores en la consola.
-- [ ] Verificar el fallback del visor y del edificio con `?nowebgl=1` en `#/propiedad/:id` y `#/constructora/:id` junto con Dev 2 y Dev 3.
+- [x] Home sin WebGL (`?nowebgl=1`): degradado estático con la silueta de la ciudad en CSS/SVG, mismos textos y CTA, sin errores en la consola.
+- [x] Verificar el fallback del visor y del edificio con `?nowebgl=1` en `#/propiedad/:id` y `#/constructora/:id` junto con Dev 2 y Dev 3.
 - [ ] Verificar `prefers-reduced-motion` (DevTools > Rendering) en el hero y el visor.
 
 #### Stretch · HU-03 · Secciones destacadas en el home (3 SP)
-- [ ] "Destacados" (hasta 8 con `destacado`), "Remates que se vienen" (4 más próximos en el futuro, `formatFecha`), "Proyectos en preventa" (4) con el nombre de la constructora; "Ver todos" en cada sección.
+- [x] "Destacados" (hasta 8 con `destacado`), "Remates que se vienen" (4 más próximos en el futuro, `formatFecha`), "Proyectos en preventa" (4) con el nombre de la constructora; "Ver todos" en cada sección.
 
 **Orden sugerido Dev 1:** stubs (D1) → HU-15 visor (D1–D3) → HU-32 motor (D3–D5) → HU-16 filmación + VideoTexture (D5–D6) → HU-40 (D6) → HU-02 (D6–D7) → HU-01 (D7–D9) → HU-04 verificación cruzada (D9) → HU-03 stretch (solo si sobra tiempo antes del *code freeze*).
 *Razón:* lo primero es lo que **desbloquea a otros** (visor → Dev 2, edificio → Dev 3). El hero es solo de Dev 1 y puede ir al final.

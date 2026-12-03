@@ -217,7 +217,7 @@ export function createBuilding3D(container, {
   // ---------- Cámara y órbita
   const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 2000);
   const centro = new THREE.Vector3(0, alto * 0.45, 0);
-  const dist = Math.max(alto * 1.25, (BX + BZ) * 2.2, 22);
+  const dist = Math.max(alto * 1.1, (BX + BZ) * 2.2, 22);
   camera.position.set(dist * 0.75, alto * 0.55 + dist * 0.25, dist * 0.85);
   scene.fog = new THREE.Fog(BG, dist * 1.6, dist * 4);
   const controls = new OrbitControls(camera, renderer.domElement);

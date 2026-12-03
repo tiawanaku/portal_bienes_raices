@@ -10,6 +10,7 @@
 .b3d-sw-vendida { background: #a3a8ad; position: relative; }
 .b3d-sw-vendida::after { content: '✕'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 10px; color: #fff; line-height: 1; }
 .b3d-tip { position: absolute; left: 0; top: 0; z-index: 2; min-width: 150px; max-width: 200px; display: flex; flex-direction: column; gap: .15rem; padding: .5rem .7rem; background: rgba(29,35,39,.92); color: #fff; border-radius: 10px; font-size: .8rem; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+.b3d-tip[hidden] { display: none; }
 .b3d-tip-estado { font-weight: 700; }
 .b3d-tip-disponible { color: #7ee0a8; }
 .b3d-tip-reservada { color: #f7cf73; }

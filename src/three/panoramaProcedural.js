@@ -136,20 +136,32 @@ export function disenarAmbiente({ seed = 1, titulo = 'Sala' } = {}) {
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
 function vistaExterior(amb, dx, dy, dz, out) {
-  // cielo + cordillera (Illimani) + ciudad de ladrillo
+  // cielo + cordillera (Illimani) + edificios de la ciudad
   const az = Math.atan2(dz, dx) + amb.montanaFase;
   const el = dy / Math.hypot(dx, dz);
-  const m = 0.1 + 0.09 * Math.abs(Math.sin(az * 1.7)) + 0.05 * Math.abs(Math.sin(az * 4.3 + 1)) + 0.02 * Math.sin(az * 11);
-  if (el < -0.02) {
-    const n = hash2(Math.floor(az * 60), Math.floor(el * 90));
-    const ladrillo = n < 0.6;
-    out[0] = ladrillo ? 178 + n * 40 : 225; out[1] = ladrillo ? 110 + n * 30 : 215; out[2] = ladrillo ? 82 + n * 20 : 200;
+  const h0 = -0.06; // horizonte aparente (el ambiente está en un piso alto)
+  const m = h0 + 0.07 + 0.11 * Math.abs(Math.sin(az * 1.7)) + 0.05 * Math.abs(Math.sin(az * 4.3 + 1)) + 0.015 * Math.sin(az * 13);
+  const col = Math.floor(az * 9);
+  const hb = hash2(col, 3);
+  const techo = h0 - 0.02 + hb * 0.13;
+  if (el < techo && hb > 0.25) {
+    // fachada: ladrillo visto o pintada, con ventanas
+    const ladrillo = hash2(col, 5) < 0.55;
+    const fx = az * 9 - col, fy = (el - h0) * 40;
+    const ventana = fx > 0.15 && fx < 0.85 && ((fx * 4) % 1) < 0.6 && ((fy % 1) + 1) % 1 < 0.45;
+    const sombra = 0.85 + 0.15 * hash2(col, 9);
+    if (ventana) { out[0] = 92 * sombra; out[1] = 112 * sombra; out[2] = 128 * sombra; }
+    else if (ladrillo) { out[0] = 186 * sombra; out[1] = 118 * sombra; out[2] = 86 * sombra; }
+    else { out[0] = 232 * sombra; out[1] = 224 * sombra; out[2] = 210 * sombra; }
+  } else if (el < h0) {
+    const n = hash2(Math.floor(az * 40), Math.floor(el * 60));
+    out[0] = 200 + n * 25; out[1] = 160 + n * 25; out[2] = 128 + n * 20; // ladera lejana
   } else if (el < m) {
-    const nieve = el > m - 0.035 && m > 0.17;
-    if (nieve) { out[0] = 245; out[1] = 247; out[2] = 250; }
-    else { const k = 0.85 + 0.15 * (el / m); out[0] = 132 * k; out[1] = 140 * k; out[2] = 158 * k; }
+    const nieve = el > m - 0.03 && m > h0 + 0.16;
+    if (nieve) { out[0] = 246; out[1] = 248; out[2] = 251; }
+    else { const k = 0.88 + 0.12 * ((el - h0) / (m - h0)); out[0] = 150 * k; out[1] = 158 * k; out[2] = 176 * k; }
   } else {
-    const t = clamp(el / 0.7, 0, 1);
+    const t = clamp((el - h0) / 0.6, 0, 1);
     const [a, b] = amb.cielo;
     out[0] = b[0] + (a[0] - b[0]) * t; out[1] = b[1] + (a[1] - b[1]) * t; out[2] = b[2] + (a[2] - b[2]) * t;
   }
