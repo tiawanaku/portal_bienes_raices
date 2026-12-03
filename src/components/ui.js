@@ -130,3 +130,40 @@ export function propertyCard(p) {
   });
   return el;
 }
+
+// ---- Adenda A-4 (PR #0, aditivo) ----
+
+/** normalizarCelularBO('7123 4567') → '+591 71234567'; null si no es celular boliviano válido (8 dígitos, inicia con 6 o 7). */
+export function normalizarCelularBO(texto) {
+  let d = String(texto ?? '').replace(/\D/g, '');
+  if (d.startsWith('591') && d.length === 11) d = d.slice(3);
+  return /^[67]\d{7}$/.test(d) ? `+591 ${d}` : null;
+}
+
+/** waLink('+591 71234567', 'Hola') → 'https://wa.me/59171234567?text=Hola' */
+export function waLink(telefono, mensaje = '') {
+  let d = String(telefono ?? '').replace(/\D/g, '');
+  if (d.length === 8) d = `591${d}`;
+  return `https://wa.me/${d}${mensaje ? `?text=${encodeURIComponent(mensaje)}` : ''}`;
+}
+
+/** cuentaRegresiva(iso) → { texto: 'Faltan 3 d 04 h 12 min', vencido } */
+export function cuentaRegresiva(iso, ahora = Date.now()) {
+  const ms = new Date(iso).getTime() - ahora;
+  if (ms <= 0) return { texto: 'Remate realizado', vencido: true };
+  const min = Math.floor(ms / 60000);
+  const d = Math.floor(min / 1440), hh = Math.floor((min % 1440) / 60), mm = min % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return { texto: `Faltan ${d} d ${pad(hh)} h ${pad(mm)} min`, vencido: false };
+}
+
+/** formatPrecioCorto({monto: 95000, moneda:'USD'}) → '$us 95k'; alquiler → 'Bs 3.500/mes' */
+export function formatPrecioCorto(precio) {
+  const sim = precio.moneda === 'USD' ? '$us' : 'Bs';
+  const m = precio.monto;
+  let s;
+  if (m >= 1e6) s = `${(m / 1e6).toLocaleString('es-BO', { maximumFractionDigits: 1 })}M`;
+  else if (m >= 1e4) s = `${Math.round(m / 1000)}k`;
+  else s = new Intl.NumberFormat('es-BO').format(m);
+  return `${sim} ${s}${precio.periodo ? `/${precio.periodo}` : ''}`;
+}
