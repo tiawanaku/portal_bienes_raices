@@ -1,4 +1,4 @@
-// Mapa reutilizable de Inmobo (Leaflet + OpenStreetMap). Dueño: Dev 2.
+// Mapa reutilizable de Inmobo (Leaflet + mapas base de ESRI/ArcGIS). Dueño: Dev 2.
 // CONTRATO (adenda A-3 del Sprint 1):
 //   createMapa(container, { centro?: {lat,lng}, zoom?, propiedades, onSelect?(p), claseDePin?(p) })
 //     → { map, setPropiedades(lista), resaltar(id | null), ajustar(), dispose() }
@@ -7,14 +7,15 @@
 //   opciones.popup?(p)           → HTMLElement | string; si existe, el clic en el pin abre un popup con ese contenido
 //   opciones.agrupar = true      → con muchos pines (> UMBRAL_AGRUPAR) se agrupan por cuadrícula según el zoom
 //   opciones.leaflet             → opciones extra para L.map (p. ej. { scrollWheelZoom: false })
-//   api.abrirPopup(id), api.cerrarPopup()
+//   opciones.basemap = 'calles'  → mapa base inicial de ESRI: 'calles' | 'satelite' | 'topografico' (adenda A-6.2)
+//   opciones.selectorBasemap = true → control Calles / Satélite / Topográfico
+//   api.abrirPopup(id), api.cerrarPopup(), api.setBasemap(id)
 import L from 'leaflet';
 import { formatPrecioCorto, TIPO_LABEL, OPERACION_LABEL } from './ui.js';
 import { getConstructora } from '../data/store.js';
+import { agregarBasemapEsri } from './basemapEsri.js';
 import '../styles/mapa.css';
 
-const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-const ATRIBUCION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 const BOLIVIA = { lat: -16.29, lng: -63.59 };
 const UMBRAL_AGRUPAR = 40;   // a partir de cuántos pines se agrupa
 const CELDA_PX = 64;         // tamaño de la cuadrícula de agrupación
@@ -91,6 +92,8 @@ export function createMapa(container, opciones = {}) {
     popup,
     agrupar = true,
     leaflet: opcionesLeaflet = {},
+    basemap: basemapInicial = 'calles',
+    selectorBasemap = true,
   } = opciones;
 
   container.classList.add('mapa');
@@ -102,7 +105,7 @@ export function createMapa(container, opciones = {}) {
     ...opcionesLeaflet,
   });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-  L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATRIBUCION, subdomains: 'abc' }).addTo(map);
+  const basemap = agregarBasemapEsri(map, { inicial: basemapInicial, selector: selectorBasemap });
 
   const capa = L.layerGroup().addTo(map);
   let lista = [];
@@ -260,6 +263,7 @@ export function createMapa(container, opciones = {}) {
       if (p) seleccionar(p, marcadores.get(id));
     },
     cerrarPopup() { map.closePopup(); },
+    setBasemap(id) { if (!destruido) basemap.setBasemap(id); },
     dispose() {
       if (destruido) return;
       destruido = true;
@@ -269,6 +273,7 @@ export function createMapa(container, opciones = {}) {
       // de zoom; con _animatingZoom = false ese callback termina sin tocar el DOM ya eliminado.
       map._animatingZoom = false;
       clearTimeout(map._sizeTimer);
+      basemap.dispose();
       map.remove();
       container.classList.remove('mapa', 'mapa--compacto');
     },
