@@ -120,6 +120,9 @@ formatPrecioCorto(precio) → '$us 95k' | 'Bs 3.500/mes'                        
 ```
 `store.js` **no cambia** en el Sprint 1 (`getVisitas()` de HU-42 queda para el Sprint 2).
 
+### A-6 · Mapas base de ESRI (agregada el 2026-12-04)
+Ver `docs/scrum/04-decision-mapas-esri.md`: módulo nuevo `src/components/basemapEsri.js` (Dev 2) con `agregarBasemapEsri(map, { inicial, selector }) → { setBasemap, getBasemap, dispose }` y opciones aditivas `basemap` y `selectorBasemap` en `createMapa` (+ `api.setBasemap`). Reemplaza los tiles de OpenStreetMap en `mapa.js` y `publicar.js`.
+
 ### A-5 · Datos y parámetros de URL entre páginas
 - **Campo nuevo opcional en las publicaciones** (lo escribe Dev 3 vía `publicar()`, lo lee Dev 2 en la ficha): `documentacion: { folioReal: boolean, numeroFolio?: string, planoAprobado: boolean, impuestosAlDia: boolean }`. Si no existe, la ficha muestra "A confirmar con el propietario".
 - **Video 360°:** un elemento de `media.videos` puede traer `tipo: '360'`.
@@ -217,7 +220,7 @@ Leyenda: SP entre paréntesis = parte de la historia que hace ese dev. Las tarea
 
 #### Día 1–2 · `src/components/mapa.js` (parte de HU-06)
 - [x] Stub con la firma de A-3 en `main` el día 1 (aunque solo pinte el mapa base) para que Dev 3 pueda integrarlo.
-- [x] Mapa Leaflet + OSM (atribución visible), pines `L.divIcon` con `formatPrecioCorto`, `setPropiedades`, `resaltar`, `ajustar` (`fitBounds`) y `dispose()` → `map.remove()`.
+- [x] Mapa Leaflet con mapas base de **ESRI** (A-6; antes OSM), atribución "Powered by Esri" visible, pines `L.divIcon` con `formatPrecioCorto`, `setPropiedades`, `resaltar`, `ajustar` (`fitBounds`) y `dispose()` → `map.remove()`.
 
 #### HU-06 · Mapa con pines de precio y lista sincronizada (8 SP) — Must
 - [x] Layout: lista 40 % / mapa 60 % en escritorio; en ≤ 768 px un conmutador "Lista / Mapa" fijo abajo.
@@ -424,7 +427,8 @@ Leyenda: SP entre paréntesis = parte de la historia que hace ese dev. Las tarea
 | R-09 | La ciudad en la URL no coincide con `CIUDADES` ("Santa Cruz" vs "Santa Cruz de la Sierra") | Media | Medio | Usar siempre `CIUDADES[].nombre`; prueba en el *checkpoint* | Dev 1, Dev 2 |
 | R-10 | localStorage lleno o corrupto | Baja | Bajo | El store ya usa `try/catch` al leer; en el Sprint 1 no se guardan imágenes (HU-28 es del Sprint 2) | SM |
 | R-11 | Tasas de crédito y tramos de vivienda social sin validar con el cliente | Alta | Bajo | Constantes editables y rotuladas "referenciales"; el PO lo confirma antes de la Review | PO |
-| R-12 | Tiles de OpenStreetMap lentos o con límite de uso | Baja | Medio | Atribución correcta, sin precarga masiva; en la demo, red estable | Dev 2 |
+| R-12 | ~~Tiles de OpenStreetMap lentos o con límite de uso~~ **Cerrado** el 2026-12-04: se pasa a ESRI (A-6) | — | — | — | Dev 2 |
+| R-13 | Servicios de ArcGIS sin API key en producción | Baja | Medio | API key de ArcGIS Location Platform en `VITE_ARCGIS_API_KEY` antes del lanzamiento; atribución "Powered by Esri" siempre visible | PO, Dev 2 |
 
 ---
 

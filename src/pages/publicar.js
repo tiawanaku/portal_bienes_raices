@@ -3,6 +3,7 @@
 // El mapa del paso 2 es Leaflet directo (no depende de mapa.js, ver D-5 del planning).
 import '../styles/publicar.css';
 import L from 'leaflet';
+import { agregarBasemapEsri } from '../components/basemapEsri.js';
 import { publicar, TIPO_CAMBIO } from '../data/store.js';
 import { CIUDADES } from '../data/ciudades.js';
 import {
@@ -114,6 +115,7 @@ export function render(container, { query }) {
   };
   let paso = 1;
   let map = null;
+  let basemap = null; // mapas base de ESRI del paso 2 (A-6.1)
   let marker = null;
   let destruido = false;
 
@@ -345,10 +347,8 @@ export function render(container, { query }) {
     const centro = draft.lat != null ? [draft.lat, draft.lng] : z ? [z.lat, z.lng] : c ? [c.lat, c.lng] : [BOLIVIA.lat, BOLIVIA.lng];
     const zoom = draft.lat != null ? 16 : z ? 15 : c ? 13 : BOLIVIA.zoom;
     map = L.map(el, { scrollWheelZoom: false, tap: true }).setView(centro, zoom);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
+    // Mapas base de ESRI (adenda A-6.1): satélite para terrenos, así quien publica reconoce su lote.
+    basemap = agregarBasemapEsri(map, { inicial: draft.tipo === 'terreno' ? 'satelite' : 'calles' });
     map.on('click', (e) => colocarMarcador(e.latlng));
     // La rueda solo hace zoom cuando el mapa tiene el foco (evita “atrapar” el scroll de la página).
     map.on('focus', () => map.scrollWheelZoom.enable());
@@ -361,7 +361,7 @@ export function render(container, { query }) {
     setTimeout(() => !destruido && map?.invalidateSize(), 60);
   }
   function desmontarMapa() {
-    if (map) { map.remove(); map = null; marker = null; }
+    if (map) { basemap?.dispose(); basemap = null; map.remove(); map = null; marker = null; }
   }
   function validar2() {
     const e = [];
