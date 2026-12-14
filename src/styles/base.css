@@ -45,6 +45,10 @@ p { margin: 0 0 1em; }
 .main-nav a { text-decoration: none; color: var(--c-ink); font-weight: 500; }
 .main-nav a.active { color: var(--c-primary); }
 .main-nav a:not(.btn):hover { color: var(--c-primary); }
+.nav-ciudad { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; min-height: 36px; padding: .3rem .8rem .3rem .6rem; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface); font: 600 .85rem var(--font); text-decoration: none; color: var(--c-ink); white-space: nowrap; }
+.nav-ciudad::before { content: ''; width: 9px; height: 9px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--c-primary); }
+.nav-ciudad::after { content: '▾'; color: var(--c-muted); font-size: .75rem; }
+.nav-ciudad[hidden] { display: none; }
 .nav-toggle { display: none; background: none; border: 0; font-size: 1.5rem; cursor: pointer; }
 @media (max-width: 960px) {
   .nav-toggle { display: block; }

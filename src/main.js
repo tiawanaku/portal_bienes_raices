@@ -64,5 +64,21 @@ toggle.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', String(open));
 });
 
+// Ciudad elegida en el inicio (HU-50): chip en el header para cambiarla desde cualquier página.
+const chipCiudad = document.createElement('a');
+chipCiudad.className = 'nav-ciudad';
+chipCiudad.href = '#/';
+document.querySelector('.header-inner')?.insertBefore(chipCiudad, toggle);
+function pintarCiudad(nombre) {
+  let c = nombre;
+  if (c === undefined) { try { c = localStorage.getItem('inmobo.ciudad'); } catch { c = null; } }
+  chipCiudad.hidden = !c;
+  chipCiudad.textContent = c || '';
+  chipCiudad.setAttribute('aria-label', c ? `Ciudad: ${c}. Cambiar ciudad` : 'Elegir ciudad');
+  chipCiudad.title = 'Cambiar ciudad';
+}
+pintarCiudad();
+window.addEventListener('inmobo:ciudad', (e) => pintarCiudad(e.detail));
+
 window.addEventListener('hashchange', navigate);
 navigate();
