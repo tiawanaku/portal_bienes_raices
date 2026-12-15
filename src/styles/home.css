@@ -176,3 +176,6 @@ h1.bg-paso-t { font-size: clamp(1.15rem, 2vw, 1.5rem); }
   .hc-capa--on img, .hero-tiles > li, .bg-paso-filtros.bg-entra { animation: none; opacity: 1; transform: none; }
   .hero-tile, .bg-ciudad, .bg-ciudad img, .home-barra-fill { transition: none; }
 }
+
+/* Página 1 (#/): solo el hero, nada debajo (ni pie de página). */
+body[data-route="home"] .site-footer { display: none; }
