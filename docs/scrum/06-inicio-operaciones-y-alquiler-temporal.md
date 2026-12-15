@@ -85,4 +85,4 @@ cancelarReserva(id), getMisReservas()
 | R-19 | Fraude: hashes falsos o de otra transferencia | Sin verificación on-chain (HU-56) la reserva no pasa de «Pago informado». No se confirma nada sin backend |
 | R-20 | Errores de red del usuario (USDT por otra red) | Aviso visible en cada paso; el anuncio fija la red y la dirección se valida por formato |
 | R-21 | Prevención de lavado (KYC) para montos altos | A definir con el asesor legal (Sprint 3) |
-| R-22 | Quién paga la tarifa del 3 % | Hoy la paga el **huésped**, aparte del alojamiento. Si el cliente prefiere descontarla al anfitrión, se cambia en `cotizar()` |
+| R-22 | ~~Quién paga la tarifa del 3 %~~ **Cerrado** el 2026-12-15 | **Decisión del cliente: la paga el huésped**, aparte del alojamiento. El propietario recibe el 100 % de su precio |
