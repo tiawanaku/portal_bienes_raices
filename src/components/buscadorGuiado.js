@@ -2,7 +2,13 @@
 // Va de lo general a lo particular: 1) operación (viene de los tiles del hero), 2) ciudad, 3) los resultados de esa
 // ciudad agrupados por tipo de inmueble y zona (con cantidades), más dormitorios y precio. Cada cifra es un conteo
 // "facetado": cuenta con todos los demás filtros aplicados, para que nunca se llegue a una búsqueda vacía.
-//   createBuscadorGuiado(container, { operacion? }) → { setOperacion(op, { enfocar }), dispose() }
+//   createBuscadorGuiado(container, { operacion?, ciudad?, filtros?, modo?, alCambiar?, alElegirCiudad? })
+//     → { setOperacion(op, { enfocar }), dispose() }
+// `modo` reparte los pasos entre páginas:
+//   'completo'   (por defecto) los tres pasos juntos.
+//   'pasos'      solo 1) operación y 2) ciudad; al elegir ciudad llama a alElegirCiudad(estado) (página #/encontrar).
+//   'resultados' solo 3) filtros y resultados de la ciudad (página #/encontrar/resultados).
+// alCambiar(estado) avisa cada cambio de operación o filtro, para reflejarlo en la URL.
 import { getPropiedades, precioUSD, TIPO_CAMBIO } from '../data/store.js';
 import { getAnunciosTemporales, TIPOS_TEMPORAL, NOMBRE_TEMPORAL } from '../data/temporal.js';
 import { FOTOS_CIUDADES } from '../data/fotosCiudades.js';
@@ -70,33 +76,38 @@ function formatTope(cfg, n) {
 }
 const contar = (n, s, p) => `${nf.format(n)} ${n === 1 ? s : p}`;
 
-export function createBuscadorGuiado(container, { operacion = 'venta' } = {}) {
-  let ciudadGuardada = null;
-  try { ciudadGuardada = localStorage.getItem(LS_CIUDAD); } catch { /* sin almacenamiento */ }
+export function createBuscadorGuiado(container, {
+  operacion = 'venta', ciudad = '', filtros = {}, modo = 'completo', alCambiar = null, alElegirCiudad = null,
+} = {}) {
+  let ciudadGuardada = ciudad;
+  if (!ciudadGuardada) { try { ciudadGuardada = localStorage.getItem(LS_CIUDAD); } catch { /* sin almacenamiento */ } }
   const st = {
     op: OPERACIONES_INICIO[operacion] ? operacion : 'venta',
     ciudad: CIUDADES.some((c) => c.nombre === ciudadGuardada) ? ciudadGuardada : '',
-    tipo: '', zona: '', dorm: '', precioMax: '',
+    tipo: filtros.tipo || '', zona: filtros.zona || '', dorm: filtros.dorm || '', precioMax: filtros.precioMax || '',
   };
+  const soloPasos = modo === 'pasos';
+  const soloResultados = modo === 'resultados';
+  const avisar = () => alCambiar?.({ ...st });
 
   const el = document.createElement('section');
-  el.className = 'bg';
+  el.className = `bg bg--${modo}`;
   el.id = 'buscador';
   el.setAttribute('aria-labelledby', 'bg-titulo');
   el.innerHTML = `
     <div class="container">
-      <header class="bg-cabecera">
+      <header class="bg-cabecera"${soloResultados ? ' hidden' : ''}>
         <p class="bg-kicker">Buscador</p>
         <h2 id="bg-titulo">Encuentra tu inmueble en tres pasos</h2>
         <p class="bg-sub">Primero la ciudad, después lo que necesitas: así cada filtro te muestra solo lo que existe.</p>
       </header>
-      <div class="bg-ops" role="radiogroup" aria-label="Paso 1: operación"></div>
-      <div class="bg-paso bg-paso-ciudad">
+      <div class="bg-ops" role="radiogroup" aria-label="Paso 1: operación"${soloResultados ? ' hidden' : ''}></div>
+      <div class="bg-paso bg-paso-ciudad"${soloResultados ? ' hidden' : ''}>
         <h3 class="bg-paso-t"><span class="bg-num" aria-hidden="true">2</span> Elige la ciudad</h3>
         <div class="bg-ciudades" role="radiogroup" aria-label="Paso 2: ciudad"></div>
       </div>
       <div class="bg-paso bg-paso-filtros" hidden>
-        <h3 class="bg-paso-t"><span class="bg-num" aria-hidden="true">3</span> <span class="bg-paso3-t"></span></h3>
+        <${soloResultados ? 'h1' : 'h3'} class="bg-paso-t"><span class="bg-num" aria-hidden="true">3</span> <span class="bg-paso3-t"></span></${soloResultados ? 'h1' : 'h3'}>
         <div class="bg-layout">
           <div class="bg-filtros"></div>
           <div class="bg-resultado" aria-live="polite"></div>
@@ -148,8 +159,8 @@ export function createBuscadorGuiado(container, { operacion = 'venta' } = {}) {
 
   function pintarFiltros() {
     const paso = $('.bg-paso-filtros');
-    paso.hidden = !st.ciudad;
-    if (!st.ciudad) return;
+    paso.hidden = soloPasos || !st.ciudad;
+    if (paso.hidden) return;
     const c = cfg();
     $('.bg-paso3-t').textContent = `${c.titulo} en ${st.ciudad}: agrupado por tipo y zona`;
 
@@ -188,7 +199,7 @@ export function createBuscadorGuiado(container, { operacion = 'venta' } = {}) {
       </div>
       <div class="bg-preview"></div>
       ${res.length
-        ? `<a class="btn btn-primary bg-cta" href="${esc(c.destino({ ciudad: st.ciudad, tipo: st.tipo, zona: st.zona, dorm: st.dorm, precioMax: st.precioMax }))}">Ver ${contar(res.length, 'resultado', 'los resultados')} →</a>`
+        ? `<a class="btn btn-primary bg-cta" href="${esc(c.destino({ ciudad: st.ciudad, tipo: st.tipo, zona: st.zona, dorm: st.dorm, precioMax: st.precioMax }))}">${res.length === 1 ? 'Ver el resultado' : `Ver los ${nf.format(res.length)} resultados`} →</a>`
         : `<p class="bg-vacio">No hay avisos con esos filtros. <button type="button" class="bg-limpiar">Quitar filtros</button></p>`}`;
     const prev = caja.querySelector('.bg-preview');
     res.slice(0, 3).forEach((x) => prev.appendChild(x.tarjeta()));
@@ -201,6 +212,7 @@ export function createBuscadorGuiado(container, { operacion = 'venta' } = {}) {
     st.tipo = st.zona = st.dorm = st.precioMax = '';
     try { localStorage.setItem(LS_CIUDAD, nombre); } catch { /* sin almacenamiento */ }
     window.dispatchEvent(new CustomEvent('inmobo:ciudad', { detail: nombre }));
+    if (soloPasos) { alElegirCiudad?.({ ...st }); return; }
     pintarCiudades();
     pintarFiltros();
     const paso = $('.bg-paso-filtros');
@@ -211,16 +223,17 @@ export function createBuscadorGuiado(container, { operacion = 'venta' } = {}) {
   const onClick = (e) => {
     const b = e.target.closest('button');
     if (!b || !el.contains(b)) return;
-    if (b.dataset.op) { api.setOperacion(b.dataset.op); return; }
+    if (b.dataset.op) { api.setOperacion(b.dataset.op); avisar(); return; }
     if (b.dataset.ciudad) { if (b.getAttribute('aria-disabled') !== 'true') elegirCiudad(b.dataset.ciudad); return; }
     if (b.dataset.k) {
       st[b.dataset.k] = b.dataset.v;
       if (b.dataset.k === 'tipo' && st.tipo === 'terreno') st.dorm = '';
       pintarFiltros();
+      avisar();
       el.querySelector(`.bg-chip[data-k="${b.dataset.k}"][data-v="${CSS.escape(b.dataset.v)}"]`)?.focus();
       return;
     }
-    if (b.classList.contains('bg-limpiar')) { st.tipo = st.zona = st.dorm = st.precioMax = ''; pintarFiltros(); }
+    if (b.classList.contains('bg-limpiar')) { st.tipo = st.zona = st.dorm = st.precioMax = ''; pintarFiltros(); avisar(); }
   };
   // Flechas dentro de los radiogroups (operación y ciudad)
   const onKey = (e) => {

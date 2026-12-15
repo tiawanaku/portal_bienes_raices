@@ -1,11 +1,11 @@
 // Home (Dev 1): hero con carrusel de fotos de las ciudades y 5 tiles de operación (HU-62), buscador guiado
-// operación → ciudad → filtros (HU-63, Dev 2), el mercado en números y secciones destacadas (HU-03).
+// Cada tile lleva al buscador guiado en su propia página (#/encontrar, HU-63), el mercado en números y secciones destacadas (HU-03).
 import '../styles/home.css';
 import { getPropiedades, getConstructoras, precioUSD } from '../data/store.js';
 import { propertyCard, formatFecha, esc, h } from '../components/ui.js';
 import { prefersReducedMotion } from '../three/webgl.js';
 import { createHeroCarrusel } from '../components/heroCarrusel.js';
-import { createBuscadorGuiado, OPERACIONES_INICIO, ORDEN_OPERACIONES } from '../components/buscadorGuiado.js';
+import { OPERACIONES_INICIO, ORDEN_OPERACIONES } from '../components/buscadorGuiado.js';
 import { FOTOS_CIUDADES } from '../data/fotosCiudades.js';
 
 /** Íconos de los tiles (24×24, currentColor). */
@@ -67,17 +67,16 @@ export function render(container) {
           <ul class="hero-tiles" role="list">
             ${ORDEN_OPERACIONES.map((id, k) => `
               <li style="--k:${k}">
-                <button type="button" class="hero-tile" data-op="${id}">
+                <a class="hero-tile" href="#/encontrar?operacion=${id}">
                   <svg class="hero-tile-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">${ICONOS[id]}</svg>
                   <span class="hero-tile-t">${esc(OPERACIONES_INICIO[id].titulo)}</span>
                   <span class="hero-tile-d">${esc(OPERACIONES_INICIO[id].texto)}</span>
                   <span class="hero-tile-n">${nf.format(cuenta[id])} ${cuenta[id] === 1 ? 'aviso' : 'avisos'} <span aria-hidden="true">→</span></span>
-                </button>
+                </a>
               </li>`).join('')}
           </ul>
         </div>
       </section>
-      <div class="home-buscador"></div>
 
       <section class="home-stats container section" aria-labelledby="home-stats-t">
         <div class="home-sec-head">
@@ -126,16 +125,9 @@ export function render(container) {
     </div>`);
   container.appendChild(el);
 
-  // ---------- Hero (HU-62) y buscador guiado (HU-63)
-  const hero = el.querySelector('.hero');
-  const carrusel = createHeroCarrusel(hero, { fotos: FOTOS_CIUDADES });
-  const buscador = createBuscadorGuiado(el.querySelector('.home-buscador'));
-  const onTile = (e) => {
-    const t = e.target.closest('.hero-tile');
-    if (t) buscador.setOperacion(t.dataset.op, { enfocar: true });
-  };
-  hero.addEventListener('click', onTile);
-  limpiezas.push(() => { hero.removeEventListener('click', onTile); carrusel.dispose(); buscador.dispose(); });
+  // ---------- Hero (HU-62): los tiles son enlaces a #/encontrar?operacion=…
+  const carrusel = createHeroCarrusel(el.querySelector('.hero'), { fotos: FOTOS_CIUDADES });
+  limpiezas.push(() => carrusel.dispose());
 
   // ---------- Listas (HU-03)
   const llenar = (nombre, lista, extra) => {
