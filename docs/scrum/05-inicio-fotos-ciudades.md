@@ -1,5 +1,7 @@
 # 05 — Cambio del cliente: inicio con fotos reales y selección de ciudad (HU-50)
 
+> **Reemplazado el 2026-12-15** por `06-inicio-operaciones-y-alquiler-temporal.md`: el mosaico de ciudades salió del inicio; sus fotos y créditos se usan en el carrusel del hero (HU-51).
+
 > Autores: Product Owner (historia y prioridad) y Scrum Master (reparto y reglas) · Fecha: 2026-12-14 · Sprint 1, día 6
 > Destinatarios: **Dev 1** (dueño de `home.js`), Dev 2 y Dev 3 (para conocimiento). El SM hace el chip de ciudad del header.
 
