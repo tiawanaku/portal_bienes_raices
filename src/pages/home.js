@@ -1,10 +1,21 @@
-// Home (Dev 1): selector de ciudad con fotos reales (HU-50, reemplaza el hero 3D por pedido del cliente),
-// el mercado en números y secciones destacadas (HU-03).
+// Home (Dev 1): hero con carrusel de fotos de las ciudades y 5 tiles de operación (HU-51), buscador guiado
+// operación → ciudad → filtros (HU-52, Dev 2), el mercado en números y secciones destacadas (HU-03).
 import '../styles/home.css';
 import { getPropiedades, getConstructoras, precioUSD } from '../data/store.js';
 import { propertyCard, formatFecha, esc, h } from '../components/ui.js';
 import { prefersReducedMotion } from '../three/webgl.js';
-import { createSelectorCiudad } from '../components/selectorCiudad.js';
+import { createHeroCarrusel } from '../components/heroCarrusel.js';
+import { createBuscadorGuiado, OPERACIONES_INICIO, ORDEN_OPERACIONES } from '../components/buscadorGuiado.js';
+import { FOTOS_CIUDADES } from '../data/fotosCiudades.js';
+
+/** Íconos de los tiles (24×24, currentColor). */
+const ICONOS = {
+  venta: '<path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3z"/>',
+  anticretico: '<path d="M4 7h16v10H4z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6"/><path d="M2 19h20v2H2z"/>',
+  alquiler: '<path d="M7 2h2v2h6V2h2v2h3v17H4V4h3zm-1 7v10h12V9zm2 2h3v3H8z"/>',
+  remate: '<path d="m14.5 2 7.1 7.1-2.8 2.8-1.4-1.4-2.9 2.9 6.4 6.4-2 2-6.4-6.4-2.9 2.9 1.4 1.4-2.8 2.8L1.1 14.5 3.9 11.7l1.4 1.4 7.1-7.1-1.4-1.4z"/>',
+  temporal: '<path d="M9 2h6v3h5v15H4V5h5zm2 0v3h2V2zM6 7v11h12V7zm2 2h2v7H8zm6 0h2v7h-2z"/>',
+};
 
 const nf = new Intl.NumberFormat('es-BO', { maximumFractionDigits: 0 });
 
@@ -44,9 +55,29 @@ export function render(container) {
   const reduced = prefersReducedMotion();
   const limpiezas = [];
 
+  const cuenta = Object.fromEntries(ORDEN_OPERACIONES.map((id) => [id, OPERACIONES_INICIO[id].items().length]));
+
   const el = h(`
     <div class="home">
-      <div class="home-ciudades"></div>
+      <section class="hero" aria-labelledby="hero-t">
+        <div class="hero-contenido container">
+          <p class="hero-kicker">Bienes raíces en las 10 capitales de Bolivia</p>
+          <h1 id="hero-t">Tu próximo lugar en Bolivia empieza aquí</h1>
+          <p class="hero-sub">Compra, vive en anticrético, alquila, participa en remates judiciales o reserva por noches.</p>
+          <ul class="hero-tiles" role="list">
+            ${ORDEN_OPERACIONES.map((id, k) => `
+              <li style="--k:${k}">
+                <button type="button" class="hero-tile" data-op="${id}">
+                  <svg class="hero-tile-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">${ICONOS[id]}</svg>
+                  <span class="hero-tile-t">${esc(OPERACIONES_INICIO[id].titulo)}</span>
+                  <span class="hero-tile-d">${esc(OPERACIONES_INICIO[id].texto)}</span>
+                  <span class="hero-tile-n">${nf.format(cuenta[id])} ${cuenta[id] === 1 ? 'aviso' : 'avisos'} <span aria-hidden="true">→</span></span>
+                </button>
+              </li>`).join('')}
+          </ul>
+        </div>
+      </section>
+      <div class="home-buscador"></div>
 
       <section class="home-stats container section" aria-labelledby="home-stats-t">
         <div class="home-sec-head">
@@ -73,27 +104,6 @@ export function render(container) {
         </div>
       </section>
 
-      <section class="home-accesos container section" aria-labelledby="home-accesos-t">
-        <div class="home-sec-head"><p class="home-kicker">Todo en un solo lugar</p><h2 id="home-accesos-t">¿Qué estás buscando?</h2></div>
-        <div class="home-acceso-grid">
-          ${[
-            ['#/buscar?operacion=venta', 'Comprar', `${st.venta} en venta`, 'C'],
-            ['#/buscar?operacion=alquiler', 'Alquilar', `${st.alquilerN} alquileres`, 'A'],
-            ['#/buscar?operacion=anticretico', 'Anticrético', `${st.anticreticoN} anticréticos`, 'Ac'],
-            ['#/remates', 'Remates', `${st.rematesN} próximos`, 'R'],
-            ['#/constructoras', 'Constructoras', `${st.proyectosN} proyectos`, 'P'],
-            ['#/marketplace', 'Marketplace', 'De particular a particular', 'M'],
-            ['#/herramientas', 'Herramientas', 'Crédito, anticrético y Bs ↔ $us', 'H'],
-            ['#/publicar', 'Publicar gratis', 'Tu aviso en minutos', '+'],
-          ].map(([href, t, d, ic]) => `
-            <a class="home-acceso" href="${href}">
-              <span class="home-acceso-ic" aria-hidden="true">${esc(ic)}</span>
-              <span class="home-acceso-t">${esc(t)}</span>
-              <span class="home-acceso-d muted">${esc(d)}</span>
-            </a>`).join('')}
-        </div>
-      </section>
-
       <section class="home-lista container section" data-lista="destacados" aria-labelledby="home-dest-t">
         <div class="home-sec-head home-sec-row"><div><p class="home-kicker">Selección</p><h2 id="home-dest-t">Inmuebles destacados</h2></div><a class="home-ver" href="#/buscar">Ver todos →</a></div>
         <div class="grid-cards"></div>
@@ -109,24 +119,23 @@ export function render(container) {
 
       <section class="container section">
         <div class="home-cta-final">
-          <div><h2>Publica tu inmueble gratis</h2><p>Venta, alquiler o anticrético. Llega a compradores de las 10 capitales con tu aviso en el mapa.</p></div>
-          <a class="btn btn-primary" href="#/publicar">Publicar ahora</a>
+          <div><h2>Publica tu inmueble gratis</h2><p>Venta, alquiler o anticrético. Llega a compradores de las 10 capitales con tu aviso en el mapa. ¿Alquilas por noches? Publica en ${esc(OPERACIONES_INICIO.temporal.titulo.toLowerCase())}.</p></div>
+          <div class="home-cta-btns"><a class="btn btn-primary" href="#/publicar">Publicar ahora</a><a class="btn" href="#/temporal/publicar">Publicar por noches</a></div>
         </div>
       </section>
     </div>`);
   container.appendChild(el);
 
-  // ---------- Selector de ciudad (HU-50): primera pantalla del portal
-  const conteos = new Map();
-  for (const p of props) {
-    const c = p.ubicacion?.ciudad;
-    if (!c) continue;
-    if (!conteos.has(c)) conteos.set(c, { total: 0, venta: 0, alquiler: 0, anticretico: 0 });
-    const x = conteos.get(c);
-    if (['venta', 'alquiler', 'anticretico'].includes(p.operacion)) { x[p.operacion] += 1; x.total += 1; }
-  }
-  const selector = createSelectorCiudad(el.querySelector('.home-ciudades'), { conteos });
-  limpiezas.push(() => selector.dispose());
+  // ---------- Hero (HU-51) y buscador guiado (HU-52)
+  const hero = el.querySelector('.hero');
+  const carrusel = createHeroCarrusel(hero, { fotos: FOTOS_CIUDADES });
+  const buscador = createBuscadorGuiado(el.querySelector('.home-buscador'));
+  const onTile = (e) => {
+    const t = e.target.closest('.hero-tile');
+    if (t) buscador.setOperacion(t.dataset.op, { enfocar: true });
+  };
+  hero.addEventListener('click', onTile);
+  limpiezas.push(() => { hero.removeEventListener('click', onTile); carrusel.dispose(); buscador.dispose(); });
 
   // ---------- Listas (HU-03)
   const llenar = (nombre, lista, extra) => {
