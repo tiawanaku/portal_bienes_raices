@@ -7,6 +7,7 @@ import './styles/base.css';
 
 const routes = {
   '': () => import('./pages/home.js'),
+  encontrar: () => import('./pages/encontrar.js'),
   buscar: () => import('./pages/buscar.js'),
   propiedad: () => import('./pages/propiedad.js'),
   remates: () => import('./pages/remates.js'),
@@ -69,7 +70,7 @@ toggle.addEventListener('click', () => {
 // Ciudad elegida en el inicio (HU-61): chip en el header para cambiarla desde cualquier página.
 const chipCiudad = document.createElement('a');
 chipCiudad.className = 'nav-ciudad';
-chipCiudad.href = '#/';
+chipCiudad.href = '#/encontrar';
 document.querySelector('.header-inner')?.insertBefore(chipCiudad, toggle);
 function pintarCiudad(nombre) {
   let c = nombre;
