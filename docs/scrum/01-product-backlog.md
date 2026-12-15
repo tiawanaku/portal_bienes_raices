@@ -1,6 +1,6 @@
 # 01 — Product Backlog: Inmobo.bo
 
-> Autor: Product Owner · Fecha: 2026-12-03 · Versión 1.2 (2026-12-15: agrega E10 «Inicio por operación», E11 «Alquiler temporal en USDT» y E12 «Programa de creadores con recompensas»)
+> Autor: Product Owner · Fecha: 2026-12-03 · Versión 1.3 (2026-12-15: reglas del token de E12 definidas por el cliente y pantalla `#/creadores` en demo) · Versión 1.2 (2026-12-15: agrega E10 «Inicio por operación», E11 «Alquiler temporal en USDT» y E12 «Programa de creadores con recompensas»)
 > Versión 1.1: agrega E9 «Elige tu inmueble en 3D», pedido del cliente.
 > Visión y personas: `docs/scrum/00-vision-producto.md` · Investigación: `docs/01-investigacion.md`
 
@@ -140,7 +140,7 @@ Una historia puede entrar en un Sprint Planning solo si cumple **todo** lo sigui
 | 73 | HU-79 | Panel del creador | E12 | S | 3 | S4 |
 | 74 | HU-80 | Panel del anunciante con costo por contacto | E12 | S | 3 | S4 |
 | 75 | HU-81 | Registro auditable de la campaña (hash o IPFS, sin datos personales) | E12 | C | 3 | S4+ |
-| 76 | HU-82 | Token propio canjeable por dinero | E12 | W | — | Solo con dictamen legal favorable |
+| 76 | HU-82 | Token Inmobo canjeable por USDT (1 token = 10 vistas, 200 tokens = 1 USDT, 1.000.000 en total) | E12 | M | — | Demo hecha; USDT reales tras el dictamen legal |
 
 **Totales:** Sprint 1 compromiso (Must) = **125 SP** (99 SP originales + **26 SP de E9**, alcance agregado por el cliente) · Sprint 1 stretch (Should) = **19 SP** (12 + 7 de E9) · Sprint 2+ (estimadas) = **43 SP**.
 
@@ -604,10 +604,19 @@ Rutas previstas: `#/creadores` (postularse y panel), `#/campanas` (panel del anu
 - **Se paga poco por alcance y más por resultados** que mide Inmobo: visitas únicas a la ficha, contactos y visitas agendadas, y cierres. Las vistas se compran con bots; los contactos y los cierres no.
 - **El QR es para uso fuera de la pantalla del celular** (carteles, volantes, ferias). Dentro de TikTok, nadie escanea un QR que está en el mismo celular: se usa un **enlace único** en la bio o en un comentario fijado y un **código corto** dicho en el video.
 - **IPFS no mide nada.** Es opcional y solo sirve como registro inalterable de las condiciones, del video aprobado y de las métricas (HU-81). Todo lo que se sube a IPFS es público y no se puede borrar: nunca datos personales.
-- **Fase 1 sin token propio:** se paga con **créditos Inmobo** de uso interno (destacar avisos, descuentos en la tarifa del alquiler temporal) o en **USDT**. Un token canjeable por dinero (HU-82) espera el dictamen legal.
+- ~~Fase 1 sin token propio~~ (reemplazado por las reglas del cliente de abajo).
 - **Quién paga:** el presupuesto de cada campaña lo pone el anunciante (propietario o constructora). Inmobo cobra un margen sobre ese presupuesto.
 
-**Fórmula de recompensa (ejemplo para validar con el cliente; cada campaña la configura):**
+**Reglas definidas por el cliente (2026-12-15, reemplazan la «fase 1 sin token» y la fórmula de ejemplo):**
+- El creador **pega el link de su video de TikTok** y elige el **inmueble** que promociona y el **periodo** de la campaña (por ejemplo, del 1/12/26 al 22/12/26).
+- El sistema **revisa las vistas una vez por día** durante el periodo y paga tokens por las vistas nuevas. Las vistas que el video tenía antes del periodo no se pagan.
+- **1 token = 10 vistas** de TikTok · **1 USDT = 200 tokens** (1 USDT = 2.000 vistas).
+- **Suministro fijo de 1.000.000 de tokens** (equivalen a 5.000 USDT o 10 millones de vistas). Pagar mueve tokens de la tesorería al creador; al canjearlos vuelven a la tesorería. Si la tesorería se agota, lo debido queda pendiente.
+- **Los tokens se canjean por USDT dentro de la plataforma**, a una billetera validada por red (TRC-20, BEP-20, ERC-20), con un mínimo de 200 tokens.
+- HU-82 pasa de Won't a **Must** por decisión del cliente. R-23 sigue abierto: el dictamen legal se necesita antes de enviar USDT reales.
+- **Hecho (demo, 2026-12-15):** pantalla `#/creadores` (registro del link, periodo, lecturas diarias, tokens) y `#/creadores/billetera` (saldo y canje). Las vistas las genera un simulador y los canjes no envían USDT: falta el backend con la API de TikTok (HU-71, HU-74) y la tesorería real.
+
+**Fórmula de recompensa original (propuesta del equipo, ya no aplica):**
 
 | Qué se mide | Quién lo mide | Ejemplo |
 |---|---|---|
@@ -676,8 +685,8 @@ Resultados por campaña y por creador: vistas, visitas, contactos, cierres, gast
 #### HU-81 · Registro auditable de la campaña — **Could · 3 SP · S4+**
 Hash de las condiciones aceptadas, del video aprobado y de las fotos de métricas, publicado en IPFS o anclado en una blockchain, para que cualquiera pueda comprobar que no se modificaron. **Sin datos personales**: lo que se sube a IPFS es público y no se puede borrar.
 
-#### HU-82 · Token propio canjeable por dinero — **Won't (hasta tener un dictamen legal favorable)**
-Un token que se pueda vender o convertir en dinero puede considerarse un medio de pago o un activo regulado en Bolivia (BCB, ASFI) y tiene efectos tributarios. Se reevalúa con el dictamen de R-23.
+#### HU-82 · Token Inmobo canjeable por USDT — **Must (decisión del cliente, 2026-12-15)**
+Reglas: 1 token = 10 vistas, 1 USDT = 200 tokens, suministro fijo de 1.000.000. Antes había quedado en Won't porque un token canjeable por dinero puede considerarse un medio de pago o un activo regulado en Bolivia (BCB, ASFI) y tiene efectos tributarios: el canje con USDT reales espera el dictamen de R-23.
 
 **Riesgos de E12**
 
