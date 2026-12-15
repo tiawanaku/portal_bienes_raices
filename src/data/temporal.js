@@ -1,4 +1,4 @@
-// Alquiler temporal entre particulares con pago directo en USDT (HU-53 a HU-55). Dueño de los datos: SM.
+// Alquiler temporal entre particulares con pago directo en USDT (HU-64 a HU-66). Dueño de los datos: SM.
 // Modelo de cobro: el huésped paga DIRECTO al propietario (subtotal) y aparte la tarifa de la plataforma
 // (FEE_PLATAFORMA sobre el subtotal) a la billetera de Inmobo. La plataforma no custodia el dinero del alquiler.
 // MVP sin backend: anuncios semilla + anuncios y reservas propios en localStorage. MODO_DEMO impide mostrar

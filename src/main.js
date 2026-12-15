@@ -65,7 +65,7 @@ toggle.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', String(open));
 });
 
-// Ciudad elegida en el inicio (HU-50): chip en el header para cambiarla desde cualquier página.
+// Ciudad elegida en el inicio (HU-61): chip en el header para cambiarla desde cualquier página.
 const chipCiudad = document.createElement('a');
 chipCiudad.className = 'nav-ciudad';
 chipCiudad.href = '#/';

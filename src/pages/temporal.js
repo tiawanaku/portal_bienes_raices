@@ -1,4 +1,4 @@
-// Alquiler temporal entre particulares con pago directo en USDT (HU-53 a HU-55). Dueño: Dev 3.
+// Alquiler temporal entre particulares con pago directo en USDT (HU-64 a HU-66). Dueño: Dev 3.
 // Rutas: #/temporal (listado) · #/temporal/:id (detalle y reserva) · #/temporal/reserva/:id (pago) ·
 //        #/temporal/reservas (mis reservas y mis anuncios) · #/temporal/publicar (nuevo anuncio)
 import {

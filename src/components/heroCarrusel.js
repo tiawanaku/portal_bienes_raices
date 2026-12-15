@@ -1,4 +1,4 @@
-// Fondo del inicio: carrusel de fotos reales de las ciudades de Bolivia (HU-51). Dueño: Dev 1.
+// Fondo del inicio: carrusel de fotos reales de las ciudades de Bolivia (HU-62). Dueño: Dev 1.
 // Dos capas que se alternan con fundido cruzado y zoom lento (Ken Burns). Pausa con botón (WCAG 2.2.2),
 // al pasar el mouse por los controles, con la pestaña oculta y con prefers-reduced-motion (no avanza solo).
 //   createHeroCarrusel(container, { fotos, intervalo = 7000 }) → { dispose() }

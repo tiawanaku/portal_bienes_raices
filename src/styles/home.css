@@ -2,7 +2,7 @@
 .home { --home-ease: cubic-bezier(.2, .7, .1, 1); }
 .home-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); margin: 0 0 .6rem; }
 
-/* ---------- Hero con carrusel de fotos (HU-51) */
+/* ---------- Hero con carrusel de fotos (HU-62) */
 .hero { position: relative; isolation: isolate; min-height: calc(100vh - var(--header-h)); display: flex; align-items: center; color: #fff; background: #111417; overflow: hidden; }
 @supports (height: 100svh) { .hero { min-height: calc(100svh - var(--header-h)); } }
 .hc { position: absolute; inset: 0; z-index: -1; }
@@ -53,7 +53,7 @@
 .hero-tile-n { margin-top: .35rem; font-size: .8rem; font-weight: 700; color: #f2b134; }
 .hero-tile:hover .hero-tile-n, .hero-tile:focus-visible .hero-tile-n { color: var(--c-primary); }
 
-/* ---------- Buscador guiado (HU-52) */
+/* ---------- Buscador guiado (HU-63) */
 .bg { padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: var(--c-bg); scroll-margin-top: var(--header-h); }
 .bg-cabecera { max-width: 720px; margin-bottom: 1.5rem; }
 .bg-kicker { margin: 0 0 .4rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
