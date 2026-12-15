@@ -1,5 +1,5 @@
-// Home (Dev 1): hero con carrusel de fotos de las ciudades y 5 tiles de operación (HU-51), buscador guiado
-// operación → ciudad → filtros (HU-52, Dev 2), el mercado en números y secciones destacadas (HU-03).
+// Home (Dev 1): hero con carrusel de fotos de las ciudades y 5 tiles de operación (HU-62), buscador guiado
+// operación → ciudad → filtros (HU-63, Dev 2), el mercado en números y secciones destacadas (HU-03).
 import '../styles/home.css';
 import { getPropiedades, getConstructoras, precioUSD } from '../data/store.js';
 import { propertyCard, formatFecha, esc, h } from '../components/ui.js';
@@ -126,7 +126,7 @@ export function render(container) {
     </div>`);
   container.appendChild(el);
 
-  // ---------- Hero (HU-51) y buscador guiado (HU-52)
+  // ---------- Hero (HU-62) y buscador guiado (HU-63)
   const hero = el.querySelector('.hero');
   const carrusel = createHeroCarrusel(hero, { fotos: FOTOS_CIUDADES });
   const buscador = createBuscadorGuiado(el.querySelector('.home-buscador'));

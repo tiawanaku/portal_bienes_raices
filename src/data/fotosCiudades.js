@@ -1,4 +1,4 @@
-// Fotos reales de cada capital (HU-50). Dueño: Dev 1.
+// Fotos reales de cada capital (HU-61). Dueño: Dev 1.
 // Fuente: Wikimedia Commons, licencias libres (CC BY, CC BY-SA). Se cargan las miniaturas estándar (960/1920 px)
 // y se muestran el autor y la licencia. Para producción, reemplazar por fotos propias o autoalojadas (R-15).
 export const FOTOS_CIUDADES = [

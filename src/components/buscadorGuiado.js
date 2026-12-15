@@ -1,4 +1,4 @@
-// Buscador guiado del inicio (HU-52). Dueño: Dev 2.
+// Buscador guiado del inicio (HU-63). Dueño: Dev 2.
 // Va de lo general a lo particular: 1) operación (viene de los tiles del hero), 2) ciudad, 3) los resultados de esa
 // ciudad agrupados por tipo de inmueble y zona (con cantidades), más dormitorios y precio. Cada cifra es un conteo
 // "facetado": cuenta con todos los demás filtros aplicados, para que nunca se llegue a una búsqueda vacía.

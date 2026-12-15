@@ -1,6 +1,7 @@
 # 01 — Product Backlog: Inmobo.bo
 
-> Autor: Product Owner · Fecha: 2026-12-03 · Versión 1.1 (agrega E9 «Elige tu inmueble en 3D», pedido del cliente)
+> Autor: Product Owner · Fecha: 2026-12-03 · Versión 1.2 (2026-12-15: agrega E10 «Inicio por operación», E11 «Alquiler temporal en USDT» y E12 «Programa de creadores con recompensas»)
+> Versión 1.1: agrega E9 «Elige tu inmueble en 3D», pedido del cliente.
 > Visión y personas: `docs/scrum/00-vision-producto.md` · Investigación: `docs/01-investigacion.md`
 
 ## 0. Cómo leer este backlog
@@ -10,7 +11,7 @@
 - **Orden:** posición única en el backlog (1 = lo primero que se toma). El orden es lo que manda; MoSCoW es la categoría.
 - **SP:** story points en Fibonacci (1, 2, 3, 5, 8, 13). Referencia: **3 SP** ≈ "conversor Bs/$us + validaciones + tests manuales" (1 día-persona). **13 SP** es el máximo; las historias más grandes se dividen.
 - **Sprint:** `S1` = entra en el Sprint 1 · `S2+` = backlog futuro.
-- **Épicas:** E1 Home · E2 Mapa · E3 Ficha/360°/video · E4 Remates · E5 Particulares · E6 Constructoras · E7 Herramientas · E8 Favoritos/visitas · **E9 Elige tu inmueble en 3D** (IDs HU-50 en adelante).
+- **Épicas:** E1 Home · E2 Mapa · E3 Ficha/360°/video · E4 Remates · E5 Particulares · E6 Constructoras · E7 Herramientas · E8 Favoritos/visitas · **E9 Elige tu inmueble en 3D** (HU-50 a HU-60) · **E10 Inicio por operación** (HU-61 a HU-63) · **E11 Alquiler temporal en USDT** (HU-64 a HU-69) · **E12 Programa de creadores** (HU-70 a HU-82).
 - **Personas:** P1 Rodrigo (comprador La Paz), P2 familia Condori Mamani (anticrético), P3 Gonzalo (remates), P4 Daniela (constructora cruceña), P5 Don Teodoro (vende su terreno).
 
 ### Base técnica que se debe respetar (contratos existentes)
@@ -118,8 +119,32 @@ Una historia puede entrar en un Sprint Planning solo si cumple **todo** lo sigui
 | 52 | HU-29 | Planes de publicación destacada (pago) | E5 | W | — | — |
 | 53 | HU-43 | Alertas de búsqueda guardada | E8 | W | — | — |
 | 54 | HU-59 | Guardar mi configuración, galería y votación (concurso del referente) | E9 | W | — | — |
+| 55 | HU-61 | Inicio con fotos reales y selección de ciudad (reemplazada por HU-62/63) | E10 | M | 8 | S1 (cliente) · reemplazada |
+| 56 | HU-62 | Hero con carrusel de fotos de las ciudades y 5 tiles de operación | E10 | M | 5 | S1 (cliente) · hecha |
+| 57 | HU-63 | Buscador guiado operación → ciudad → resultados agrupados → filtros | E10 | M | 8 | S1 (cliente) · hecha |
+| 58 | HU-64 | Alquiler temporal: buscar, calendario y reservar | E11 | M | 8 | S1 (cliente) · hecha |
+| 59 | HU-65 | Pago directo en USDT con tarifa del 3 % que paga el huésped | E11 | M | 8 | S1 (cliente) · demo |
+| 60 | HU-66 | Publicar un inmueble por noches | E11 | M | 5 | S1 (cliente) · hecha |
+| 61 | HU-67 | Verificación on-chain de los pagos USDT | E11 | M | 8 | S2 |
+| 62 | HU-68 | Panel del anfitrión | E11 | S | 5 | S2 |
+| 63 | HU-69 | Pago dividido con contrato inteligente (evaluación) | E11 | C | 5 | S3+ |
+| 64 | HU-70 | Campañas de promoción de inmuebles con creadores | E12 | M | 5 | S3 |
+| 65 | HU-71 | Registro de creadores y conexión de la cuenta de TikTok | E12 | M | 5 | S3 |
+| 66 | HU-72 | Enlace, código y QR únicos por creador e inmueble | E12 | M | 3 | S3 |
+| 67 | HU-73 | Registro y verificación del video publicado | E12 | M | 3 | S3 |
+| 68 | HU-74 | Métricas diarias del video desde la API de TikTok | E12 | M | 5 | S3 |
+| 69 | HU-75 | Atribución en Inmobo: visitas únicas, contactos, visitas agendadas y cierres | E12 | M | 5 | S3 |
+| 70 | HU-76 | Motor de recompensas con topes y plazo de liberación | E12 | M | 5 | S4 |
+| 71 | HU-77 | Controles antifraude y revisión manual | E12 | M | 5 | S4 |
+| 72 | HU-78 | Pago de recompensas, fase 1: créditos Inmobo o USDT | E12 | M | 5 | S4 |
+| 73 | HU-79 | Panel del creador | E12 | S | 3 | S4 |
+| 74 | HU-80 | Panel del anunciante con costo por contacto | E12 | S | 3 | S4 |
+| 75 | HU-81 | Registro auditable de la campaña (hash o IPFS, sin datos personales) | E12 | C | 3 | S4+ |
+| 76 | HU-82 | Token propio canjeable por dinero | E12 | W | — | Solo con dictamen legal favorable |
 
 **Totales:** Sprint 1 compromiso (Must) = **125 SP** (99 SP originales + **26 SP de E9**, alcance agregado por el cliente) · Sprint 1 stretch (Should) = **19 SP** (12 + 7 de E9) · Sprint 2+ (estimadas) = **43 SP**.
+
+**Agregado el 2026-12-15:** E10 y E11 (cliente, 34 SP hechos en el Sprint 1 en modo demostración) · E11 pendiente = **18 SP** (S2–S3) · **E12 Programa de creadores = 50 SP** (Must 41 SP · Should 6 SP · Could 3 SP), a partir del Sprint 3 porque necesita backend, login y el dictamen legal.
 
 ---
 
@@ -562,6 +587,108 @@ Regla: si una variante con `q` da 0 resultados para la ciudad y la operación el
 
 #### HU-59 · Guardar mi configuración, galería y votación — **Won't (requiere login y backend; el concurso no aplica al negocio)**
 
+
+### E10 — Inicio por operación con fotos reales (cliente, 2026-12-14/15)
+Detalle y criterios de aceptación: `docs/scrum/05-inicio-fotos-ciudades.md` (HU-61, reemplazada) y `docs/scrum/06-inicio-operaciones-y-alquiler-temporal.md` (HU-62, HU-63). Reemplaza al hero 3D de HU-01 por pedido del cliente.
+
+### E11 — Alquiler temporal entre particulares con pago en USDT (cliente, 2026-12-15)
+Detalle: `docs/scrum/06-inicio-operaciones-y-alquiler-temporal.md` (HU-64 a HU-69). La tarifa del 3 % la paga el huésped (decisión del cliente, R-22). Hoy funciona en modo demostración: sin billeteras de la plataforma ni verificación on-chain (HU-67).
+
+### E12 — Programa de creadores con recompensas (propuesta del cliente, 2026-12-15)
+Rutas previstas: `#/creadores` (postularse y panel), `#/campanas` (panel del anunciante), `/r/<código>` (enlace de atribución). **Requiere backend, login, la aplicación de desarrollador de TikTok aprobada y el dictamen legal (R-23). No entra antes del Sprint 3.**
+
+**Propuesta del cliente:** entregar tokens a creadores de TikTok que promocionen inmuebles, controlando la promoción con archivos IPFS y códigos QR en sus publicaciones, y pagando según las vistas.
+
+**Cómo la resolvemos (decisión de producto):**
+- **Las vistas solo se pueden leer desde TikTok.** El creador conecta su cuenta con *Login Kit* y, con su permiso, la **Display API** devuelve las vistas, likes, comentarios y compartidos de sus propios videos. Así se comprueba que la cuenta y el video son suyos y que el número no sale de una captura de pantalla.
+- **Se paga poco por alcance y más por resultados** que mide Inmobo: visitas únicas a la ficha, contactos y visitas agendadas, y cierres. Las vistas se compran con bots; los contactos y los cierres no.
+- **El QR es para uso fuera de la pantalla del celular** (carteles, volantes, ferias). Dentro de TikTok, nadie escanea un QR que está en el mismo celular: se usa un **enlace único** en la bio o en un comentario fijado y un **código corto** dicho en el video.
+- **IPFS no mide nada.** Es opcional y solo sirve como registro inalterable de las condiciones, del video aprobado y de las métricas (HU-81). Todo lo que se sube a IPFS es público y no se puede borrar: nunca datos personales.
+- **Fase 1 sin token propio:** se paga con **créditos Inmobo** de uso interno (destacar avisos, descuentos en la tarifa del alquiler temporal) o en **USDT**. Un token canjeable por dinero (HU-82) espera el dictamen legal.
+- **Quién paga:** el presupuesto de cada campaña lo pone el anunciante (propietario o constructora). Inmobo cobra un margen sobre ese presupuesto.
+
+**Fórmula de recompensa (ejemplo para validar con el cliente; cada campaña la configura):**
+
+| Qué se mide | Quién lo mide | Ejemplo |
+|---|---|---|
+| Vistas verificadas del video | API de TikTok | 2 créditos cada 1.000 vistas, tope de 100 por video |
+| Visitas únicas a la ficha desde el enlace o el código | Inmobo | 0,5 créditos por visita única |
+| Contactos calificados (WhatsApp, visita agendada) | Inmobo | 5 créditos por contacto |
+| Venta o alquiler cerrado | Inmobo + anunciante | Bono, por ejemplo una parte de la comisión |
+
+#### HU-70 · Campañas de promoción de inmuebles con creadores — **Must · 5 SP · S3**
+**Como** propietario o constructora **quiero** crear una campaña para mi inmueble con un presupuesto y reglas de pago **para** que creadores lo promocionen y yo pague solo por resultados medidos.
+- **Given** que tengo un aviso publicado, **when** creo una campaña, **then** defino: inmueble o proyecto, fechas, **presupuesto total**, tope por creador y por video, y los valores de cada resultado (vistas, visitas, contactos, cierre).
+- El presupuesto se **reserva por adelantado** (créditos o USDT). La campaña se pausa sola cuando el presupuesto comprometido llega al total.
+- La campaña muestra las condiciones que verá el creador, incluida la obligación de marcar el video como **contenido de marca** en TikTok.
+
+#### HU-71 · Registro de creadores y conexión de la cuenta de TikTok — **Must · 5 SP · S3**
+**Como** creador **quiero** registrarme y conectar mi TikTok **para** postularme a campañas y que mis métricas se lean de forma oficial.
+- Conexión con **Login Kit de TikTok** (OAuth) pidiendo solo los permisos necesarios (datos básicos del perfil, estadísticas de la cuenta y lista de videos). El creador puede desconectar su cuenta en cualquier momento.
+- **Requisitos mínimos** configurables: antigüedad de la cuenta, seguidores y tasa de interacción. Si no los cumple, ve el motivo.
+- Acepta los términos: contenido de marca obligatorio, plazo de liberación, topes, cláusula de devolución por fraude y su responsabilidad tributaria. Se guarda la versión aceptada.
+
+#### HU-72 · Enlace, código y QR únicos por creador e inmueble — **Must · 3 SP · S3**
+**Como** creador aceptado en una campaña **quiero** mi enlace, mi código corto y un QR **para** que cada interesado que llegue por mí quede atribuido.
+- Enlace `inmobo.bo/r/<código>` que lleva a la ficha y registra la atribución; código corto legible (por ejemplo `ANA23`) que también se puede escribir en el buscador de Inmobo; QR descargable en PNG y SVG.
+- La atribución dura 30 días en el dispositivo (último creador que trajo a la persona).
+- La pantalla explica dónde usar cada uno: enlace en la bio o en un comentario fijado, código dicho en el video, QR solo fuera de la pantalla del celular.
+
+#### HU-73 · Registro y verificación del video publicado — **Must · 3 SP · S3**
+**Como** creador **quiero** registrar el video que publiqué **para** que empiece a contar en la campaña.
+- El creador elige el video desde la lista de **sus** videos que devuelve la API (no se acepta un enlace de otra cuenta).
+- Se verifica que el video se publicó dentro de las fechas de la campaña y que la descripción incluye el código. Si falta algo, el video queda en «Revisión» con el motivo.
+- Se guarda una copia de los datos públicos del video y su hash como respaldo (HU-81).
+
+#### HU-74 · Métricas diarias del video desde la API de TikTok — **Must · 5 SP · S3**
+- Un proceso del backend lee una vez por día vistas, likes, comentarios y compartidos de cada video registrado y guarda una foto diaria con fecha y hora.
+- Si el creador desconecta la cuenta o borra el video, la medición se detiene y lo ya liberado se mantiene; lo pendiente queda en revisión.
+- Respeta los límites de uso de la API y reintenta ante errores sin duplicar fotos.
+
+#### HU-75 · Atribución en Inmobo: visitas únicas, contactos, visitas agendadas y cierres — **Must · 5 SP · S3**
+- **Visita única:** una por dispositivo y por día, sin bots (lista de agentes conocidos, límite por IP).
+- **Contacto calificado:** clic en WhatsApp, cotización enviada o visita agendada (HU-41) con celular válido.
+- **Cierre:** lo confirma el anunciante desde su panel (HU-80), con el código del creador.
+- Cada evento guarda campaña, creador, inmueble y fecha. Nunca se muestran al creador los datos personales de los interesados.
+
+#### HU-76 · Motor de recompensas con topes y plazo de liberación — **Must · 5 SP · S4**
+- Calcula la recompensa con la fórmula de la campaña y aplica los topes por video, por creador y por campaña.
+- La recompensa queda **pendiente** y se **libera a los 14–30 días** (configurable): TikTok elimina vistas falsas con retraso.
+- Si se detecta fraude antes o después de liberar, se descuenta (cláusula aceptada en HU-71).
+- Cada cálculo queda explicado línea por línea («1.000 vistas × 2 = 2 créditos; tope aplicado»).
+
+#### HU-77 · Controles antifraude y revisión manual — **Must · 5 SP · S4**
+- Alertas automáticas: muchas vistas con casi nada de interacción, picos repentinos, visitas desde pocas IP, contactos repetidos con el mismo celular.
+- Una alerta deja la recompensa del video en **revisión manual** hasta que un administrador la apruebe o la rechace con motivo.
+- Se puede suspender a un creador; sus recompensas pendientes quedan congeladas.
+
+#### HU-78 · Pago de recompensas, fase 1: créditos Inmobo o USDT — **Must · 5 SP · S4**
+- **Créditos Inmobo:** saldo interno para destacar avisos, descuentos en la tarifa del alquiler temporal y servicios. No se convierten en dinero.
+- **USDT (si el dictamen legal lo permite):** retiro a una billetera validada por red (reutiliza la validación de E11), con mínimo de retiro y registro del hash de la transferencia.
+- El creador ve el comprobante de cada pago. El backend genera un reporte para la contabilidad.
+
+#### HU-79 · Panel del creador — **Should · 3 SP · S4**
+Campañas disponibles y aceptadas, sus enlaces y QR, métricas por video, recompensas pendientes, liberadas y en revisión, e historial de pagos.
+
+#### HU-80 · Panel del anunciante con costo por contacto — **Should · 3 SP · S4**
+Resultados por campaña y por creador: vistas, visitas, contactos, cierres, gasto y **costo por contacto**. Permite pausar la campaña, excluir creadores y confirmar cierres.
+
+#### HU-81 · Registro auditable de la campaña — **Could · 3 SP · S4+**
+Hash de las condiciones aceptadas, del video aprobado y de las fotos de métricas, publicado en IPFS o anclado en una blockchain, para que cualquiera pueda comprobar que no se modificaron. **Sin datos personales**: lo que se sube a IPFS es público y no se puede borrar.
+
+#### HU-82 · Token propio canjeable por dinero — **Won't (hasta tener un dictamen legal favorable)**
+Un token que se pueda vender o convertir en dinero puede considerarse un medio de pago o un activo regulado en Bolivia (BCB, ASFI) y tiene efectos tributarios. Se reevalúa con el dictamen de R-23.
+
+**Riesgos de E12**
+
+| # | Riesgo | Mitigación / responsable |
+|---|---|---|
+| R-23 | **Regulación**: un token canjeable o pagos en cripto a creadores pueden estar regulados (BCB, ASFI) y generan obligaciones tributarias | Fase 1 con créditos de uso interno; dictamen de un abogado antes de USDT o token (PO) |
+| R-24 | **Acceso a la API de TikTok**: la aplicación de desarrollador necesita revisión y aprobación de TikTok, y los permisos pueden cambiar | Solicitar el acceso al inicio del Sprint 3; si se demora, medir solo resultados en Inmobo (HU-75) |
+| R-25 | **Vistas falsas y fraude** | Pago diferido, topes, alertas y revisión manual (HU-76, HU-77); pesar más los contactos y los cierres que las vistas |
+| R-26 | **Publicidad no identificada** | Contenido de marca obligatorio en los términos; un video sin esa marca no recibe recompensa |
+| R-27 | **Datos personales** de los interesados y de los creadores | Nunca en IPFS ni en reportes del creador; solo datos agregados |
+
 ---
 
 ## 7. Dependencias clave del Sprint 1
@@ -579,6 +706,11 @@ HU-30 ──► HU-31 ──► HU-32 ──► HU-33 / HU-34
 HU-01 ──► HU-04 (el fallback se aplica también a HU-15, HU-16 y HU-32)
 HU-01 (generadores de cityHero.js) ──► HU-51 ──► HU-52 ──► HU-53 ──► HU-54 ──► HU-08 (buscar lee tipo/ciudad/operacion/q/dormitorios)
 HU-50 ──► HU-51..HU-54, HU-60 · HU-53 ──► HU-56 · HU-50 ──► HU-55, HU-57
+
+E12 (Sprint 3 en adelante; requiere backend y login):
+HU-71 (TikTok conectado) ──► HU-73 (video) ──► HU-74 (métricas) ──┐
+HU-70 (campaña) ──► HU-72 (enlace/código/QR) ──► HU-75 (atribución) ┴──► HU-76 (recompensas) ──► HU-78 (pago)
+HU-77 (antifraude) ──► HU-76 · HU-41 (visitas) ──► HU-75 · E11 (validación de billeteras) ──► HU-78
 ```
 
 **Recomendación de arranque (día 1):** crear un componente de mapa reutilizable (`src/components/mapa.js` o similar, acordado con el SM) y el esqueleto de `src/three/viewer360.js`, porque desbloquean 6 historias.
@@ -592,3 +724,6 @@ HU-50 ──► HU-51..HU-54, HU-60 · HU-53 ──► HU-56 · HU-50 ──► 
 3. ¿Habrá convenios con entidades financieras para cargar los remates bancarios en el futuro?
 4. ¿Las constructoras pagarán por estar en el marketplace (modelo de negocio post-MVP)?
 5. ¿Hay fotos 360° y videos reales de algún cliente piloto para reemplazar el mock en la demo?
+6. **E12:** ¿qué valores tendrá la fórmula de recompensa (por vista, visita, contacto y cierre) y qué margen cobra Inmobo sobre el presupuesto de cada campaña?
+7. **E12:** ¿la fase 1 paga con créditos de uso interno o en USDT? ¿Quién contrata el dictamen legal sobre el token y los pagos en cripto?
+8. **E12:** ¿solo TikTok o también Instagram y Facebook? (Meta tiene su propia API y su propio proceso de aprobación)

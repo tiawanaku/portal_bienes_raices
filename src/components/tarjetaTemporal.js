@@ -1,4 +1,4 @@
-// Tarjeta de un anuncio de alquiler temporal (HU-53). Dueño: Dev 3. La usan #/temporal y el buscador del inicio.
+// Tarjeta de un anuncio de alquiler temporal (HU-64). Dueño: Dev 3. La usan #/temporal y el buscador del inicio.
 import { thumbnail, esc, h } from './ui.js';
 import { TIPOS_TEMPORAL, formatUSDT } from '../data/temporal.js';
 import '../styles/temporal.css';

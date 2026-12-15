@@ -1,9 +1,11 @@
-# 05 — Cambio del cliente: inicio con fotos reales y selección de ciudad (HU-50)
+# 05 — Cambio del cliente: inicio con fotos reales y selección de ciudad (HU-61)
 
-> **Reemplazado el 2026-12-15** por `06-inicio-operaciones-y-alquiler-temporal.md`: el mosaico de ciudades salió del inicio; sus fotos y créditos se usan en el carrusel del hero (HU-51).
+> **Reemplazado el 2026-12-15** por `06-inicio-operaciones-y-alquiler-temporal.md`: el mosaico de ciudades salió del inicio; sus fotos y créditos se usan en el carrusel del hero (HU-62).
 
 > Autores: Product Owner (historia y prioridad) y Scrum Master (reparto y reglas) · Fecha: 2026-12-14 · Sprint 1, día 6
 > Destinatarios: **Dev 1** (dueño de `home.js`), Dev 2 y Dev 3 (para conocimiento). El SM hace el chip de ciudad del header.
+
+> **Renumeración (2026-12-15):** estas historias se llamaban HU-50 a HU-58 y chocaban con los IDs de la épica E9 del backlog. Ahora son HU-61 a HU-69 (mismo orden). Los mensajes de commit anteriores conservan los números viejos.
 
 ---
 
@@ -13,11 +15,11 @@
 
 ## 2. Decisión del PO
 
-- Entra al sprint la **HU-50** (Must, 8 SP) y **sale el hero 3D del home** (HU-01, ya hecho): se libera su lugar, no se agrega trabajo neto grande.
+- Entra al sprint la **HU-61** (Must, 8 SP) y **sale el hero 3D del home** (HU-01, ya hecho): se libera su lugar, no se agrega trabajo neto grande.
 - El resto de las vistas 3D (**#/explorar** «Elige tu inmueble en 3D», **tour 360°** y **edificio 3D** de constructoras) **se mantienen hasta confirmarlo con el cliente**: eran requisitos 3, 5 y 6 del contrato. El PO lo pregunta en la próxima reunión; mientras tanto, el home ya no las promociona (se quitó el acceso «Explorar en 3D» del home).
 - Las fotos son de **Wikimedia Commons** con licencias libres (CC BY y CC BY-SA), con el **crédito del autor y la licencia** visibles. En este sprint se cargan las **miniaturas oficiales de Wikimedia** (960 y 1920 px). Para producción, el PO pide al cliente **fotos propias** o se autoalojan (R-15).
 
-### HU-50 · Elegir la ciudad en el inicio (Must · 8 SP · Dev 1)
+### HU-61 · Elegir la ciudad en el inicio (Must · 8 SP · Dev 1)
 **Como** visitante, **quiero** elegir primero la ciudad y luego si quiero comprar, alquilar o vivir en anticrético, **para** ver solo los inmuebles que me interesan.
 
 Criterios de aceptación:
