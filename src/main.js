@@ -81,5 +81,12 @@ function pintarCiudad(nombre) {
 pintarCiudad();
 window.addEventListener('inmobo:ciudad', (e) => pintarCiudad(e.detail));
 
+// Versión del build en el pie (la inyecta vite.config.js)
+const versionEl = document.querySelector('.app-version');
+if (versionEl) {
+  const fecha = new Intl.DateTimeFormat('es-BO', { dateStyle: 'medium' }).format(new Date(__APP_FECHA__));
+  versionEl.textContent = ` · Versión ${__APP_VERSION__}${__APP_COMMIT__ ? ` (${__APP_COMMIT__})` : ''} · ${fecha}`;
+}
+
 window.addEventListener('hashchange', navigate);
 navigate();

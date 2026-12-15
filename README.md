@@ -24,6 +24,9 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build
 ```
+### Despliegue
+Cada push a la rama principal (o a `main`) ejecuta `.github/workflows/deploy-pages.yml`: compila y publica `dist/` en la rama `gh-pages`, que GitHub Pages sirve en https://tiawanaku.github.io/portal_bienes_raices/. También se puede lanzar a mano desde **Actions → Desplegar en GitHub Pages → Run workflow**. El pie de la web muestra la versión (`package.json`), el commit y la fecha del build.
+
 Agrega `?nowebgl=1` a la URL para probar el modo sin 3D.
 
 **Mapas (ESRI):** funcionan sin configuración en desarrollo. En producción, crea `.env.local` con `VITE_ARCGIS_API_KEY=<tu key de ArcGIS Location Platform>` (no se commitea).
