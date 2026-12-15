@@ -17,6 +17,7 @@ const routes = {
   herramientas: () => import('./pages/herramientas.js'),
   favoritos: () => import('./pages/favoritos.js'),
   explorar: () => import('./pages/explorar.js'),
+  temporal: () => import('./pages/temporal.js'),
 };
 
 const app = document.getElementById('app');
@@ -73,7 +74,7 @@ function pintarCiudad(nombre) {
   let c = nombre;
   if (c === undefined) { try { c = localStorage.getItem('inmobo.ciudad'); } catch { c = null; } }
   chipCiudad.hidden = !c;
-  chipCiudad.textContent = c || '';
+  chipCiudad.textContent = (c || '').replace(' de la Sierra', ''); // nombre corto en el chip
   chipCiudad.setAttribute('aria-label', c ? `Ciudad: ${c}. Cambiar ciudad` : 'Elegir ciudad');
   chipCiudad.title = 'Cambiar ciudad';
 }
