@@ -17,6 +17,7 @@ const routes = {
   herramientas: () => import('./pages/herramientas.js'),
   favoritos: () => import('./pages/favoritos.js'),
   explorar: () => import('./pages/explorar.js'),
+  temporal: () => import('./pages/temporal.js'),
 };
 
 const app = document.getElementById('app');
@@ -63,6 +64,29 @@ toggle.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   toggle.setAttribute('aria-expanded', String(open));
 });
+
+// Ciudad elegida en el inicio (HU-50): chip en el header para cambiarla desde cualquier página.
+const chipCiudad = document.createElement('a');
+chipCiudad.className = 'nav-ciudad';
+chipCiudad.href = '#/';
+document.querySelector('.header-inner')?.insertBefore(chipCiudad, toggle);
+function pintarCiudad(nombre) {
+  let c = nombre;
+  if (c === undefined) { try { c = localStorage.getItem('inmobo.ciudad'); } catch { c = null; } }
+  chipCiudad.hidden = !c;
+  chipCiudad.textContent = (c || '').replace(' de la Sierra', ''); // nombre corto en el chip
+  chipCiudad.setAttribute('aria-label', c ? `Ciudad: ${c}. Cambiar ciudad` : 'Elegir ciudad');
+  chipCiudad.title = 'Cambiar ciudad';
+}
+pintarCiudad();
+window.addEventListener('inmobo:ciudad', (e) => pintarCiudad(e.detail));
+
+// Versión del build en el pie (la inyecta vite.config.js)
+const versionEl = document.querySelector('.app-version');
+if (versionEl) {
+  const fecha = new Intl.DateTimeFormat('es-BO', { dateStyle: 'medium' }).format(new Date(__APP_FECHA__));
+  versionEl.textContent = ` · Versión ${__APP_VERSION__}${__APP_COMMIT__ ? ` (${__APP_COMMIT__})` : ''} · ${fecha}`;
+}
 
 window.addEventListener('hashchange', navigate);
 navigate();

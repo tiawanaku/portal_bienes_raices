@@ -592,6 +592,7 @@ export function render(container, { path }) {
       zoom: 15,
       propiedades: [p],
       agrupar: false,
+      basemap: p.tipo === 'terreno' ? 'satelite' : 'calles', // ESRI (A-6.2)
       leaflet: { scrollWheelZoom: false },
     });
     const activar = $('.prop-minimapa-activar');

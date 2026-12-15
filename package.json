@@ -1,6 +1,6 @@
 {
   "name": "inmobo-bolivia",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Portal inmobiliario boliviano con Three.js",
   "scripts": {
     "dev": "vite",
@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/tiawanaku/portal_bienes_raices#readme",
   "dependencies": {
+    "esri-leaflet": "^3.0.19",
     "leaflet": "^1.9.4",
     "three": "^0.187.0"
   },

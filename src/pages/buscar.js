@@ -225,6 +225,7 @@ export function render(container, { query }) {
   const mapa = createMapa(mapaEl, {
     centro: ciudadInicial ? { lat: ciudadInicial.lat, lng: ciudadInicial.lng } : undefined,
     zoom: ciudadInicial ? 13 : undefined,
+    basemap: estado.tipo === 'terreno' ? 'satelite' : 'calles', // terrenos: imagen satelital de ESRI (A-6.2)
     propiedades: [],
     popup: (p) => (mq.matches ? null : resumenInmueble(p)),
     onSelect: (p) => seleccionar(p, { desdeMapa: true }),
@@ -469,8 +470,9 @@ export function render(container, { query }) {
     btnZona.hidden = true;
     ejecutar();
   }
+  let saliendo = false; // map.stop() dentro de mapa.dispose() emite un moveend: no debe programar otra búsqueda
   mapa.map.on('moveend', () => {
-    if (!interaccionUsuario) return; // movimientos programáticos (fitBounds, setView) no disparan la búsqueda
+    if (saliendo || !interaccionUsuario) return; // movimientos programáticos (fitBounds, setView) no disparan la búsqueda
     interaccionUsuario = false;
     clearTimeout(timerMover);
     if (moverCheck.checked) timerMover = setTimeout(buscarEnZona, DEBOUNCE_MS);
@@ -499,6 +501,7 @@ export function render(container, { query }) {
   ejecutar({ encuadre: ciudadInicial ? null : 'ajustar' });
 
   return () => {
+    saliendo = true;
     clearTimeout(timerMover);
     clearTimeout(timerTexto);
     mq.removeEventListener('change', alCambiarMedia);

@@ -1,6 +1,6 @@
 # Contratos técnicos entre equipos (Sprint 1)
 
-Stack: **Vite + JavaScript ES modules + Three.js + Leaflet**, sin framework. Router por hash en `src/main.js`.
+Stack: **Vite + JavaScript ES modules + Three.js + Leaflet con mapas base de ESRI (Esri Leaflet)**, sin framework. Las URLs de tiles viven solo en `src/components/basemapEsri.js` (adenda A-6). Router por hash en `src/main.js`.
 
 ## Páginas (`src/pages/*.js`)
 ```js
