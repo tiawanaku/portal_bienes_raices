@@ -182,3 +182,4 @@
   .visita-fila { grid-template-columns: 1fr; gap: 0; }
   .visita-acciones .btn { flex: 1; }
 }
+.prop-creadores { display: block; margin-top: .4rem; font-size: .85rem; text-align: center; color: var(--c-secondary); }

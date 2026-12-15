@@ -18,6 +18,7 @@ const routes = {
   favoritos: () => import('./pages/favoritos.js'),
   explorar: () => import('./pages/explorar.js'),
   temporal: () => import('./pages/temporal.js'),
+  creadores: () => import('./pages/creadores.js'),
 };
 
 const app = document.getElementById('app');

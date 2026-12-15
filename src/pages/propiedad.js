@@ -305,6 +305,7 @@ export function render(container, { path }) {
               <button type="button" class="btn prop-pub-btn prop-fav ${fav0 ? 'on' : ''}" aria-pressed="${fav0}">
                 <span aria-hidden="true">${fav0 ? '♥' : '♡'}</span> <span class="prop-fav-txt">${fav0 ? 'Guardado' : 'Guardar'}</span>
               </button>
+              <a class="prop-creadores" href="#/creadores?inmueble=${encodeURIComponent(p.id)}">¿Creas contenido en TikTok? Promociona este inmueble y gana tokens</a>
             </div>
           </aside>
         </div>
