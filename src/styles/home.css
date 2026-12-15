@@ -177,5 +177,5 @@ h1.bg-paso-t { font-size: clamp(1.15rem, 2vw, 1.5rem); }
   .hero-tile, .bg-ciudad, .bg-ciudad img, .home-barra-fill { transition: none; }
 }
 
-/* Página 1 (#/): solo el hero, nada debajo (ni pie de página). */
-body[data-route="home"] .site-footer { display: none; }
+/* Página 1 (#/): solo el hero y, debajo, el pie de página pegado a él. */
+body[data-route="home"] .site-footer { margin-top: 0; }
